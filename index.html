@@ -1,122 +1,275 @@
-<style>
-  .filter-bar{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr)) minmax(220px,2fr) auto;gap:10px;align-items:end}
-  .ms{position:relative}
-  .ms-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
-  .ms-menu{position:absolute;top:calc(100% + 4px);left:0;min-width:230px;max-height:260px;overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.14);padding:6px;z-index:50;display:none}
-  .ms.open .ms-menu{display:block}
-  .ms-actions{display:flex;justify-content:space-between;gap:8px;padding:4px 6px 8px;border-bottom:1px solid #e2e8f0;margin-bottom:4px;font-size:12px}
-  .ms-actions button{background:none;border:0;color:#2563eb;cursor:pointer;padding:0;font-weight:600}
-  .ms-opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer;user-select:none}
-  .ms-opt:hover{background:#f1f5f9}
-  @media (max-width:980px){.filter-bar{grid-template-columns:repeat(2,minmax(150px,1fr))}}
-</style>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MKT Tablero de Análisis de Campañas</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: #f1f5f9; color: #0f172a; padding: 20px; }
+    .container { max-width: 1440px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: 22px; }
+    .sub { font-size: 13px; color: #64748b; margin-top: 4px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn.pri { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
 
-<div class="filter-bar">
-  <div class="ms" data-filter="proyecto">
-    <label class="ms-label">PROYECTO</label>
-    <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-    <div class="ms-menu"></div>
-  </div>
-  <div class="ms" data-filter="mes">
-    <label class="ms-label">MES</label>
-    <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-    <div class="ms-menu"></div>
-  </div>
-  <div class="ms" data-filter="tipoResultado">
-    <label class="ms-label">TIPO DE RESULTADO</label>
-    <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-    <div class="ms-menu"></div>
-  </div>
-  <div class="ms" data-filter="estado">
-    <label class="ms-label">ESTADO</label>
-    <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-    <div class="ms-menu"></div>
-  </div>
-  <div>
-    <label class="ms-label" for="searchCampaign">BUSCAR CAMPAÑA</label>
-    <input id="searchCampaign" type="search" placeholder="Nombre de campaña...">
-  </div>
-  <button id="clearFiltersBtn" type="button">Limpiar filtros</button>
-</div>
+    .filter-bar { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)) minmax(200px, 1.6fr) auto; gap: 10px; align-items: end; }
+    .ms-label { display: block; font-size: 11px; font-weight: 700; color: #475569; letter-spacing: .04em; margin-bottom: 4px; }
+    .ms { position: relative; }
+    .ms-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+    .ms-menu { display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 230px; max-height: 260px; overflow: auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,.14); padding: 6px; z-index: 50; }
+    .ms.open .ms-menu { display: block; }
+    .ms-actions { display: flex; justify-content: space-between; padding: 4px 6px 8px; border-bottom: 1px solid #e2e8f0; margin-bottom: 4px; font-size: 12px; }
+    .ms-actions button { background: none; border: 0; color: #2563eb; font-weight: 600; cursor: pointer; padding: 0; }
+    .ms-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+    .ms-opt:hover { background: #f1f5f9; }
+    .search-inp { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
 
-<script>
-const filterState = {
-  proyecto: new Set(),
-  mes: new Set(),
-  tipoResultado: new Set(),
-  estado: new Set(),
-  search: ""
-};
-
-function buildMultiSelect(root, options, key, onChange) {
-  const btn = root.querySelector(".ms-btn");
-  const textEl = root.querySelector(".ms-text");
-  const menu = root.querySelector(".ms-menu");
-
-  const syncLabel = () => {
-    const sel = [...filterState[key]];
-    if (!sel.length) textEl.textContent = "Todos";
-    else if (sel.length === 1) textEl.textContent = sel[0];
-    else textEl.textContent = `${sel.length} seleccionados`;
-  };
-
-  const renderOptions = () => {
-    menu.innerHTML = `
-      <div class="ms-actions">
-        <button type="button" data-act="all">Seleccionar todo</button>
-        <button type="button" data-act="clear">Limpiar</button>
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi-lbl { font-size: 12px; color: #64748b; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .chart-box { position: relative; height: 300px; }
+    @media (max-width: 980px) { .filter-bar { grid-template-columns: repeat(2, minmax(150px, 1fr)); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1>MKT Tablero de Análisis de Campañas</h1>
+        <div id="metaSub" class="sub">Cargando datos…</div>
       </div>
-      ${options.map(opt => `
-        <label class="ms-opt">
-          <input type="checkbox" value="${opt.replace(/"/g, "&quot;")}" ${filterState[key].has(opt) ? "checked" : ""}>
-          <span>${opt}</span>
+      <div class="actions">
+        <label class="btn" style="margin:0">
+          Actualizar Excel (.xlsx)
+          <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" hidden />
         </label>
-      `).join("")}
-    `;
+        <button id="exportBtn" class="btn pri" type="button">Exportar vista (.xls)</button>
+      </div>
+    </div>
 
-    menu.querySelector('[data-act="all"]').onclick = () => {
-      filterState[key] = new Set(options);
-      renderOptions(); syncLabel(); onChange();
-    };
-    menu.querySelector('[data-act="clear"]').onclick = () => {
-      filterState[key].clear();
-      renderOptions(); syncLabel(); onChange();
-    };
-    menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-      cb.onchange = () => {
-        if (cb.checked) filterState[key].add(cb.value);
-        else filterState[key].delete(cb.value);
-        syncLabel(); onChange();
+    <div class="card">
+      <div class="filter-bar">
+        <div class="ms" data-filter="proyecto">
+          <span class="ms-label">PROYECTO</span>
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+        <div class="ms" data-filter="mes">
+          <span class="ms-label">MES</span>
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+        <div class="ms" data-filter="tipoResultado">
+          <span class="ms-label">TIPO DE RESULTADO</span>
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+        <div class="ms" data-filter="estado">
+          <span class="ms-label">ESTADO</span>
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+        <div>
+          <label class="ms-label" for="searchCampaign">BUSCAR CAMPAÑA</label>
+          <input id="searchCampaign" class="search-inp" type="search" placeholder="Nombre de campaña..." />
+        </div>
+        <button id="clearFiltersBtn" class="btn" type="button">Limpiar filtros</button>
+      </div>
+    </div>
+
+    <div id="kpiGrid" class="kpis"></div>
+
+    <div class="charts">
+      <div class="card">
+        <div class="ms-label">EVOLUCIÓN MENSUAL: INVERSIÓN (USD) VS. LEADS</div>
+        <div class="chart-box"><canvas id="evoChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="ms-label">INVERSIÓN POR PROYECTO (USD)</div>
+        <div class="chart-box"><canvas id="projChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reemplaza este arreglo por tu JSON/Excel real al subirlo a GitHub
+    let rows = [
+      { proyecto: "Zentro", mes: "2026-06", tipoResultado: "Leads", estado: "Activa", campana: "Zentro Captación", inversion: 4300, leads: 620, impresiones: 950000, alcance: 480000, clics: 18000 },
+      { proyecto: "Jardines de Montereal", mes: "2026-06", tipoResultado: "Formularios", estado: "Activa", campana: "Montereal Lanzamiento", inversion: 2100, leads: 340, impresiones: 520000, alcance: 270000, clics: 9400 },
+      { proyecto: "Rosenblat", mes: "2026-07", tipoResultado: "Clientes pot.", estado: "Pausada", campana: "Rosenblat Remarketing", inversion: 1200, leads: 150, impresiones: 290000, alcance: 160000, clics: 5200 }
+    ];
+
+    const filterState = { proyecto: new Set(), mes: new Set(), tipoResultado: new Set(), estado: new Set(), search: "" };
+    const charts = {};
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function buildMultiSelect(root, options, key) {
+      const btn = root.querySelector(".ms-btn");
+      const textEl = root.querySelector(".ms-text");
+      const menu = root.querySelector(".ms-menu");
+
+      const syncLabel = () => {
+        const sel = [...filterState[key]];
+        textEl.textContent = !sel.length ? "Todos" : sel.length === 1 ? sel[0] : `${sel.length} seleccionados`;
       };
+
+      const renderMenu = () => {
+        menu.innerHTML = `
+          <div class="ms-actions">
+            <button type="button" data-act="all">Seleccionar todo</button>
+            <button type="button" data-act="clear">Limpiar</button>
+          </div>
+          ${options.map(opt => `
+            <label class="ms-opt">
+              <input type="checkbox" value="${esc(opt)}" ${filterState[key].has(opt) ? "checked" : ""}>
+              <span>${esc(opt)}</span>
+            </label>
+          `).join("")}
+        `;
+        menu.querySelector('[data-act="all"]').onclick = () => { filterState[key] = new Set(options); renderMenu(); syncLabel(); renderAll(); };
+        menu.querySelector('[data-act="clear"]').onclick = () => { filterState[key].clear(); renderMenu(); syncLabel(); renderAll(); };
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.onchange = () => {
+            cb.checked ? filterState[key].add(cb.value) : filterState[key].delete(cb.value);
+            syncLabel(); renderAll();
+          };
+        });
+      };
+
+      btn.onclick = e => {
+        e.stopPropagation();
+        const open = root.classList.contains("open");
+        document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
+        if (!open) root.classList.add("open");
+      };
+      renderMenu();
+      syncLabel();
+    }
+
+    function initFilterMenus() {
+      try {
+        document.querySelectorAll(".ms[data-filter]").forEach(root => {
+          const key = root.dataset.filter;
+          const options = [...new Set(rows.map(r => r[key]).filter(Boolean))].sort();
+          buildMultiSelect(root, options, key);
+        });
+      } catch (err) {
+        console.error("Error inicializando filtros:", err);
+      }
+    }
+
+    function getFiltered() {
+      const q = filterState.search.trim().toLowerCase();
+      return rows.filter(r =>
+        (!filterState.proyecto.size || filterState.proyecto.has(r.proyecto)) &&
+        (!filterState.mes.size || filterState.mes.has(r.mes)) &&
+        (!filterState.tipoResultado.size || filterState.tipoResultado.has(r.tipoResultado)) &&
+        (!filterState.estado.size || filterState.estado.has(r.estado)) &&
+        (!q || String(r.campana || "").toLowerCase().includes(q))
+      );
+    }
+
+    function renderAll() {
+      const data = getFiltered();
+      const inv = data.reduce((s, r) => s + (Number(r.inversion) || 0), 0);
+      const leads = data.reduce((s, r) => s + (Number(r.leads) || 0), 0);
+      const imp = data.reduce((s, r) => s + (Number(r.impresiones) || 0), 0);
+      const alc = data.reduce((s, r) => s + (Number(r.alcance) || 0), 0);
+      const clk = data.reduce((s, r) => s + (Number(r.clics) || 0), 0);
+      const cpl = leads ? inv / leads : 0;
+
+      document.getElementById("metaSub").textContent = `${data.length} registros filtrados de ${rows.length}`;
+      document.getElementById("kpiGrid").innerHTML = [
+        ["Inversión total (USD)", "$" + inv.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })],
+        ["Leads totales", leads.toLocaleString("en-US")],
+        ["CPL promedio", "$" + cpl.toFixed(2)],
+        ["Impresiones", imp.toLocaleString("en-US")],
+        ["Alcance acumulado", alc.toLocaleString("en-US")],
+        ["Clics en enlace", clk.toLocaleString("en-US")]
+      ].map(([l, v]) => `<div class="card"><div class="kpi-lbl">${l}</div><div class="kpi-val">${v}</div></div>`).join("");
+
+      const months = [...new Set(data.map(r => r.mes))].sort();
+      const invByM = months.map(m => data.filter(r => r.mes === m).reduce((s, r) => s + (Number(r.inversion) || 0), 0));
+      const leadsByM = months.map(m => data.filter(r => r.mes === m).reduce((s, r) => s + (Number(r.leads) || 0), 0));
+
+      charts.evo?.destroy();
+      charts.evo = new Chart(document.getElementById("evoChart"), {
+        data: {
+          labels: months,
+          datasets: [
+            { type: "bar", label: "Inversión (USD)", data: invByM, backgroundColor: "#4f6bed", yAxisID: "y" },
+            { type: "line", label: "Leads", data: leadsByM, borderColor: "#16a34a", tension: .25, yAxisID: "y1" }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true }, y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false } } } }
+      });
+
+      const projs = [...new Set(data.map(r => r.proyecto))];
+      const invByP = projs.map(p => data.filter(r => r.proyecto === p).reduce((s, r) => s + (Number(r.inversion) || 0), 0));
+
+      charts.proj?.destroy();
+      charts.proj = new Chart(document.getElementById("projChart"), {
+        type: "doughnut",
+        data: { labels: projs, datasets: [{ data: invByP, backgroundColor: ["#2563eb", "#16a34a", "#d97706", "#64748b", "#0d9488"] }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "58%" }
+      });
+    }
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".ms")) document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
     });
-  };
 
-  btn.onclick = (e) => {
-    e.stopPropagation();
-    const isOpen = root.classList.contains("open");
-    document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
-    if (!isOpen) root.classList.add("open");
-  };
+    document.getElementById("searchCampaign").oninput = e => { filterState.search = e.target.value; renderAll(); };
+    document.getElementById("clearFiltersBtn").onclick = () => {
+      Object.values(filterState).forEach(v => v instanceof Set ? v.clear() : null);
+      filterState.search = "";
+      document.getElementById("searchCampaign").value = "";
+      initFilterMenus();
+      renderAll();
+    };
 
-  renderOptions();
-  syncLabel();
-  root._sync = () => { renderOptions(); syncLabel(); };
-}
+    document.getElementById("exportBtn").onclick = () => {
+      const data = getFiltered();
+      const body = data.map(r => `<tr><td>${esc(r.proyecto)}</td><td>${esc(r.mes)}</td><td>${esc(r.tipoResultado)}</td><td>${esc(r.estado)}</td><td>${esc(r.campana)}</td><td>${r.inversion ?? 0}</td><td>${r.leads ?? 0}</td></tr>`).join("");
+      const html = `<html><head><meta charset="utf-8"></head><body><table border="1"><tr><th>Proyecto</th><th>Mes</th><th>Tipo de resultado</th><th>Estado</th><th>Campaña</th><th>Inversión</th><th>Leads</th></tr>${body}</table></body></html>`;
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "campanas-filtradas.xls";
+      a.click();
+    };
 
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".ms")) {
-    document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
-  }
-});
+    document.getElementById("excelInput").onchange = async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: "array" });
+      const json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      rows = json.map(x => ({
+        proyecto: x.proyecto ?? x.Proyecto ?? "",
+        mes: String(x.mes ?? x.Mes ?? ""),
+        tipoResultado: x.tipoResultado ?? x["Tipo de resultado"] ?? "",
+        estado: x.estado ?? x.Estado ?? "",
+        campana: x.campana ?? x["Campaña"] ?? "",
+        inversion: Number(x.inversion ?? x["Inversión"] ?? 0) || 0,
+        leads: Number(x.leads ?? x.Leads ?? 0) || 0,
+        impresiones: Number(x.impresiones ?? x.Impresiones ?? 0) || 0,
+        alcance: Number(x.alcance ?? x.Alcance ?? 0) || 0,
+        clics: Number(x.clics ?? x.Clics ?? 0) || 0
+      }));
+      initFilterMenus();
+      renderAll();
+    };
 
-function getFilteredRows(rows) {
-  const q = filterState.search.trim().toLowerCase();
-  return rows.filter(r =>
-    (!filterState.proyecto.size || filterState.proyecto.has(r.proyecto)) &&
-    (!filterState.mes.size || filterState.mes.has(r.mes)) &&
-    (!filterState.tipoResultado.size || filterState.tipoResultado.has(r.tipoResultado)) &&
-    (!filterState.estado.size || filterState.estado.has(r.estado)) &&
-    (!q || String(r.campana || "").toLowerCase().includes(q))
-  );
-}
-</script>
+    initFilterMenus();
+    renderAll();
+  </script>
+</body>
+</html>
