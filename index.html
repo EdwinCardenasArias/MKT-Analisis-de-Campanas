@@ -312,8 +312,8 @@
         <div id="status" class="sub">Cargando datos de campañas…</div>
       </div>
       <div class="actions">
-        <input id="fileUpload" class="file-input" type="file" accept=".xlsx,.xls,.csv">
-        <button id="uploadBtn" type="button">Actualizar Excel (.xlsx)</button>
+        <input id="fileUpload" class="file-input" type="file" accept=".xlsx,.xls,.csv" multiple>
+        <button id="uploadBtn" type="button">Cargar bases (.xlsx / .csv)</button>
         <button id="exportBtn" type="button" class="pri">Exportar vista (.xls)</button>
       </div>
     </header>
@@ -972,59 +972,89 @@
       return "Sin proyecto";
     }
 
-    function handleUpload(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array", cellDates: true });
-        const sheet = wb.Sheets[wb.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-        const parsed = [];
+    function parseWorkbookRows(buffer) {
+      const wb = XLSX.read(new Uint8Array(buffer), { type: "array", cellDates: true });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+      const parsed = [];
 
-        json.forEach(row => {
-          const sp = parseFloat(row["Monto gastado (USD)"] ?? row["Importe gastado (USD)"]) || 0;
-          const im = parseInt(row["Impresiones"], 10) || 0;
-          const rc = parseInt(row["Alcance"], 10) || 0;
-          const res = parseFloat(row["Resultados"]) || 0;
-          const cl = parseInt(row["Clics en el enlace"], 10) || 0;
-          if (sp === 0 && im === 0 && res === 0 && cl === 0) return;
+      json.forEach(row => {
+        const sp = parseFloat(row["Monto gastado (USD)"] ?? row["Importe gastado (USD)"]) || 0;
+        const im = parseInt(row["Impresiones"], 10) || 0;
+        const rc = parseInt(row["Alcance"], 10) || 0;
+        const res = parseFloat(row["Resultados"]) || 0;
+        const cl = parseInt(row["Clics en el enlace"], 10) || 0;
+        if (sp === 0 && im === 0 && res === 0 && cl === 0) return;
 
-          const dayRaw = row["Día"] ?? row["Inicio del informe"] ?? row["Mes"] ?? "";
-          let dayStr = "";
-          if (dayRaw instanceof Date && !isNaN(dayRaw)) {
-            dayStr = dayRaw.toISOString().slice(0, 10);
-          } else {
-            dayStr = String(dayRaw).trim();
-          }
-          const ym = dayStr.length >= 7 ? dayStr.slice(0, 7) : "";
-          const camp = String(row["Nombre de la campaña"] || "").trim();
-          const cpr = parseFloat(row["Costo por resultado"]) || (res > 0 ? sp / res : 0);
-          const cpm = parseFloat(row["CPM (costo por mil impresiones)"]) || (im > 0 ? (sp / im) * 1000 : 0);
+        const dayRaw = row["Día"] ?? row["Inicio del informe"] ?? row["Mes"] ?? "";
+        let dayStr = "";
+        if (dayRaw instanceof Date && !isNaN(dayRaw)) {
+          dayStr = dayRaw.toISOString().slice(0, 10);
+        } else {
+          dayStr = String(dayRaw).trim();
+        }
+        const ym = dayStr.length >= 7 ? dayStr.slice(0, 7) : "";
+        const camp = String(row["Nombre de la campaña"] || "").trim();
+        const cpr = parseFloat(row["Costo por resultado"]) || (res > 0 ? sp / res : 0);
+        const cpm = parseFloat(row["CPM (costo por mil impresiones)"]) || (im > 0 ? (sp / im) * 1000 : 0);
 
-          parsed.push({
-            c: camp,
-            p: String(row["Proyecto"] || inferProject(camp)).trim(),
-            ym,
-            wk: getWeekKeyFromDate(dayStr),
-            m: dayStr,
-            st: String(row["Estado de la entrega"] || "").trim(),
-            tr: String(row["Tipo de resultado"] || "").trim(),
-            res: +res.toFixed(2),
-            cpr: +cpr.toFixed(4),
-            sp: +sp.toFixed(2),
-            im,
-            rc,
-            fr: +(parseFloat(row["Frecuencia"]) || 0).toFixed(2),
-            cpm: +cpm.toFixed(2),
-            cl
-          });
+        parsed.push({
+          c: camp,
+          p: String(row["Proyecto"] || inferProject(camp)).trim(),
+          ym,
+          wk: getWeekKeyFromDate(dayStr),
+          m: dayStr,
+          st: String(row["Estado de la entrega"] || "").trim(),
+          tr: String(row["Tipo de resultado"] || "").trim(),
+          res: +res.toFixed(2),
+          cpr: +cpr.toFixed(4),
+          sp: +sp.toFixed(2),
+          im,
+          rc,
+          fr: +(parseFloat(row["Frecuencia"]) || 0).toFixed(2),
+          cpm: +cpm.toFixed(2),
+          cl
         });
+      });
 
-        rawData = parsed;
-        populateFilters();
-        applyFilters();
-      };
-      reader.readAsArrayBuffer(file);
+      return parsed;
+    }
+
+    function readFileAsBuffer(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      const merged = [];
+      for (const file of files) {
+        const buf = await readFileAsBuffer(file);
+        merged.push(...parseWorkbookRows(buf));
+      }
+
+      // Deduplica filas idénticas si se suben archivos superpuestos
+      const seen = new Set();
+      const deduped = [];
+      for (const r of merged) {
+        const sig = [r.c, r.p, r.m, r.tr, r.st, r.sp, r.res, r.im, r.rc, r.cl].join("|");
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          deduped.push(r);
+        }
+      }
+
+      rawData = deduped;
+      populateFilters();
+      applyFilters();
+      const names = files.map(f => f.name).join(" + ");
+      $("status").textContent = `${filtered.length} registros combinados (${files.length} archivo${files.length > 1 ? "s" : ""}: ${names})`;
     }
 
     document.addEventListener("click", e => {
@@ -1056,7 +1086,7 @@
     $("nextPage").addEventListener("click", () => { page++; renderTable(); });
     $("exportBtn").addEventListener("click", exportXls);
     $("uploadBtn").addEventListener("click", () => $("fileUpload").click());
-    $("fileUpload").addEventListener("change", e => handleUpload(e.target.files[0]));
+    $("fileUpload").addEventListener("change", async e => { await handleFiles(e.target.files); e.target.value = ""; });
 
     document.querySelectorAll("#tbl th[data-k]").forEach(th => {
       th.addEventListener("click", () => {
