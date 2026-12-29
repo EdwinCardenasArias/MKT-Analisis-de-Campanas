@@ -218,6 +218,30 @@
       gap: 8px;
       margin-bottom: 12px;
     }
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mu);
+      line-height: 1.2;
+    }
+    .seg-btn:hover { color: var(--tx); border-color: transparent; }
+    .seg-btn.active {
+      background: var(--ac);
+      color: #fff;
+    }
     .card h2 {
       margin: 0;
       font-size: 13px;
@@ -336,7 +360,11 @@
     <section class="charts-grid">
       <div class="card">
         <div class="card-head">
-          <h2>Evolución mensual: Inversión (USD) vs. Leads</h2>
+          <h2 id="trendTitle">Evolución mensual: Inversión (USD) vs. Leads</h2>
+          <div class="seg-toggle" role="group" aria-label="Granularidad del gráfico">
+            <button type="button" class="seg-btn active" data-gran="month">Mensual</button>
+            <button type="button" class="seg-btn" data-gran="week">Semanal</button>
+          </div>
         </div>
         <div class="chart-box"><canvas id="chTrend"></canvas></div>
       </div>
@@ -419,6 +447,7 @@
     let sortKey = "sp";
     let sortDir = "desc";
     let page = 1;
+    let trendGran = "month";
     let charts = {};
 
     const $ = id => document.getElementById(id);
@@ -637,17 +666,26 @@
         return "$" + Math.round(v);
       };
 
-      // 1. Trend by month (YYYY-MM)
-      const byMonth = {};
+      // 1. Trend by month (YYYY-MM) or week (YYYY-Www)
+      const isWeekly = trendGran === "week";
+      const titleEl = $("trendTitle");
+      if (titleEl) {
+        titleEl.textContent = isWeekly
+          ? "Evolución semanal: Inversión (USD) vs. Leads"
+          : "Evolución mensual: Inversión (USD) vs. Leads";
+      }
+      const byBucket = {};
       filtered.forEach(r => {
-        if (!r.ym) return;
-        if (!byMonth[r.ym]) byMonth[r.ym] = { sp: 0, leads: 0 };
-        byMonth[r.ym].sp += r.sp;
-        if (isLeadRow(r)) byMonth[r.ym].leads += r.res;
+        const key = isWeekly ? (r.wk || getWeekKeyFromDate(r.m)) : r.ym;
+        if (!key) return;
+        if (!byBucket[key]) byBucket[key] = { sp: 0, leads: 0 };
+        byBucket[key].sp += r.sp;
+        if (isLeadRow(r)) byBucket[key].leads += r.res;
       });
-      const mLabels = Object.keys(byMonth).sort();
-      const mSpend = mLabels.map(k => +byMonth[k].sp.toFixed(2));
-      const mLeads = mLabels.map(k => Math.round(byMonth[k].leads));
+      const bKeys = Object.keys(byBucket).sort();
+      const mLabels = bKeys.map(k => isWeekly ? (WEEK_LABELS[k] ? WEEK_LABELS[k].replace(/ \(.*\)/, "") : k) : k);
+      const mSpend = bKeys.map(k => +byBucket[k].sp.toFixed(2));
+      const mLeads = bKeys.map(k => Math.round(byBucket[k].leads));
 
       destroyChart("trend");
       charts.trend = new Chart($("chTrend"), {
@@ -995,6 +1033,15 @@
       }
     });
     $("fSearch").addEventListener("input", applyFilters);
+    document.querySelectorAll(".seg-btn[data-gran]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        trendGran = btn.dataset.gran;
+        document.querySelectorAll(".seg-btn[data-gran]").forEach(b => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderCharts();
+      });
+    });
     $("resetBtn").addEventListener("click", () => {
       selectedFilters.p.clear();
       selectedFilters.ym.clear();
