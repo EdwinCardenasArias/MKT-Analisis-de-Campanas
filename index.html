@@ -9,56 +9,275 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    :root { --bg:#f4f6f9; --card:#fff; --tx:#182230; --mu:#667085; --ln:#e4e7ec; --ac:#2c4ec4; --ac-soft:rgba(44,78,196,.08); --ok:#1f9d55; --sh:0 1px 2px rgba(16,24,40,.05); }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme:dark; --bg:#11151c; --card:#191f2a; --tx:#eaecf0; --mu:#98a2b3; --ln:#2a3342; --ac:#7c9bff; --ac-soft:rgba(124,155,255,.14); --ok:#4ade80; --sh:none; } }
-    body { margin:0; background:var(--bg); color:var(--tx); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; padding:20px; }
-    .container { max-width:1380px; margin:0 auto; }
-    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:18px; }
-    h1 { margin:0 0 2px; font-size:22px; font-weight:700; letter-spacing:-.02em; }
-    .sub { color:var(--mu); font-size:13px; }
-    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    button, select, input { font:inherit; color:var(--tx); background:var(--card); border:1px solid var(--ln); border-radius:7px; padding:7px 10px; box-shadow:var(--sh); }
-    button { cursor:pointer; font-weight:500; transition:border-color .15s,background .15s; }
-    button:hover { border-color:var(--ac); }
-    button.pri { background:var(--ac); color:#fff; border-color:var(--ac); }
-    .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--card); border:1px solid var(--ln); border-radius:10px; padding:12px; margin-bottom:16px; box-shadow:var(--sh); }
-    .filters label.f-field { display:flex; flex-direction:column; gap:3px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--mu); font-weight:600; min-width:165px; }
-    .ms { position:relative; }
-    .ms-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; font-weight:400; text-transform:none; letter-spacing:0; text-align:left; }
-    .ms-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .ms-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:240px; max-width:320px; max-height:280px; overflow-y:auto; background:var(--card); border:1px solid var(--ln); border-radius:9px; box-shadow:0 12px 28px rgba(16,24,40,.16); padding:6px; z-index:60; text-transform:none; letter-spacing:0; font-weight:400; }
-    .ms.open .ms-menu { display:block; }
-    .ms-actions { display:flex; justify-content:space-between; gap:8px; padding:3px 6px 7px; margin-bottom:4px; border-bottom:1px solid var(--ln); font-size:12px; }
-    .ms-actions button { border:0; background:none; box-shadow:none; padding:0; color:var(--ac); font-weight:600; }
-    .ms-opt { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; font-size:13px; color:var(--tx); cursor:pointer; }
-    .ms-opt:hover { background:var(--ac-soft); }
-    .ms-opt input { margin:0; box-shadow:none; }
-    .filters label.grow { flex:1; min-width:180px; }
-    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:16px; }
-    .kpi { background:var(--card); border:1px solid var(--ln); border-radius:10px; padding:14px 16px; box-shadow:var(--sh); }
-    .kpi-lbl { font-size:12px; color:var(--mu); font-weight:500; margin-bottom:6px; }
-    .kpi-val { font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.15; }
-    .kpi-val.ac { color:var(--ac); }
-    .kpi-val.ok { color:var(--ok); }
-    .kpi-sub { font-size:11.5px; color:var(--mu); margin-top:5px; }
-    .charts-grid { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:14px; }
-    .charts-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
-    @media (max-width:980px) { .charts-grid,.charts-grid-2 { grid-template-columns:1fr; } }
-    .card { background:var(--card); border:1px solid var(--ln); border-radius:10px; padding:16px; box-shadow:var(--sh); }
-    .card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
-    .card h2 { margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--mu); font-weight:600; }
-    .chart-box { position:relative; height:270px; width:100%; }
-    .chart-box.sm { height:250px; }
-    .table-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; min-width:920px; font-size:13px; }
-    th, td { padding:9px 10px; border-bottom:1px solid var(--ln); text-align:left; vertical-align:middle; }
-    th { font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--mu); background:var(--bg); cursor:pointer; user-select:none; white-space:nowrap; }
-    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-    tbody tr:hover { background:var(--ac-soft); }
-    .pill { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; background:var(--bg); border:1px solid var(--ln); color:var(--mu); white-space:nowrap; }
-    .pill.active { color:var(--ok); border-color:rgba(31,157,85,.35); background:rgba(31,157,85,.08); }
-    .pager { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:12.5px; color:var(--mu); gap:8px; flex-wrap:wrap; }
-    .file-input { display:none; }
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --tx: #182230;
+      --mu: #667085;
+      --ln: #e4e7ec;
+      --ac: #2c4ec4;
+      --ac-soft: rgba(44, 78, 196, 0.08);
+      --ok: #1f9d55;
+      --am: #d98a1c;
+      --hi: #d9383a;
+      --sh: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #11151c;
+        --card: #191f2a;
+        --tx: #eaecf0;
+        --mu: #98a2b3;
+        --ln: #2a3342;
+        --ac: #7c9bff;
+        --ac-soft: rgba(124, 155, 255, 0.14);
+        --ok: #4ade80;
+        --am: #f0a84b;
+        --hi: #ff6b6b;
+        --sh: none;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      padding: 20px;
+    }
+    .container { max-width: 1380px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 2px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { color: var(--mu); font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select, input {
+      font: inherit;
+      color: var(--tx);
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 7px;
+      padding: 7px 10px;
+      box-shadow: var(--sh);
+    }
+    button { cursor: pointer; font-weight: 500; transition: border-color .15s, background .15s; }
+    button:hover { border-color: var(--ac); }
+    button.pri { background: var(--ac); color: #fff; border-color: var(--ac); }
+    button.pri:hover { opacity: 0.92; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--sh);
+    }
+    /* Multiselect dropdown */
+    .filters label.f-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mu);
+      font-weight: 600;
+      min-width: 165px;
+    }
+    .ms { position: relative; }
+    .ms-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      text-align: left;
+    }
+    .ms-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ms-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 240px;
+      max-width: 320px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 9px;
+      box-shadow: 0 12px 28px rgba(16, 24, 40, 0.16);
+      padding: 6px;
+      z-index: 60;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+    .ms.open .ms-menu { display: block; }
+    .ms-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 6px 7px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--ln);
+      font-size: 12px;
+    }
+    .ms-actions button {
+      border: 0;
+      background: none;
+      box-shadow: none;
+      padding: 0;
+      color: var(--ac);
+      font-weight: 600;
+    }
+    .ms-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--tx);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ms-opt:hover { background: var(--ac-soft); }
+    .ms-opt input { margin: 0; box-shadow: none; }
+
+    .filters label.legacy-unused {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mu);
+      font-weight: 600;
+    }
+    .filters label.grow { flex: 1; min-width: 180px; }
+    .filters select, .filters input { font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--sh);
+    }
+    .kpi-lbl { font-size: 12px; color: var(--mu); font-weight: 500; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .kpi-val.ac { color: var(--ac); }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-sub { font-size: 11.5px; color: var(--mu); margin-top: 5px; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .charts-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 980px) {
+      .charts-grid, .charts-grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--ln);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--sh);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mu);
+      font-weight: 600;
+    }
+    .chart-box { position: relative; height: 270px; width: 100%; }
+    .chart-box.sm { height: 250px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--ln);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--mu);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--tx); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:hover { background: var(--ac-soft); }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--ln);
+      color: var(--mu);
+      white-space: nowrap;
+    }
+    .pill.active { color: var(--ok); border-color: rgba(31,157,85,.35); background: rgba(31,157,85,.08); }
+    .pill.completed { color: var(--ac); border-color: rgba(44,78,196,.3); background: var(--ac-soft); }
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--mu);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .file-input { display: none; }
   </style>
 </head>
 <body>
@@ -74,47 +293,701 @@
         <button id="exportBtn" type="button" class="pri">Exportar vista (.xls)</button>
       </div>
     </header>
+
     <section class="filters" aria-label="Filtros">
-      <label class="f-field">Proyecto<div class="ms" id="fProj" data-key="p"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div></label>
-      <label class="f-field">Mes<div class="ms" id="fMonth" data-key="ym"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div></label>
-      <label class="f-field">Tipo de resultado<div class="ms" id="fType" data-key="tr"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div></label>
-      <label class="f-field">Estado<div class="ms" id="fStatus" data-key="st"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div></label>
-      <label class="grow">Buscar campaña<input id="fSearch" type="search" placeholder="Nombre de campaña…"></label>
+      <label class="f-field">Proyecto
+        <div class="ms" id="fProj" data-key="p">
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+      </label>
+      <label class="f-field">Mes
+        <div class="ms" id="fMonth" data-key="ym">
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+      </label>
+      <label class="f-field">Tipo de resultado
+        <div class="ms" id="fType" data-key="tr">
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+      </label>
+      <label class="f-field">Estado
+        <div class="ms" id="fStatus" data-key="st">
+          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
+          <div class="ms-menu"></div>
+        </div>
+      </label>
+      <label class="grow">Buscar campaña
+        <input id="fSearch" type="search" placeholder="Nombre de campaña…">
+      </label>
       <button id="resetBtn" type="button" style="align-self:flex-end">Limpiar filtros</button>
     </section>
+
     <section id="kpis" class="kpi-grid"></section>
+
     <section class="charts-grid">
-      <div class="card"><div class="card-head"><h2>Evolución mensual: Inversión (USD) vs. Leads</h2></div><div class="chart-box"><canvas id="chTrend"></canvas></div></div>
-      <div class="card"><div class="card-head"><h2>Inversión por proyecto (USD)</h2></div><div class="chart-box"><canvas id="chProj"></canvas></div></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Evolución mensual: Inversión (USD) vs. Leads</h2>
+        </div>
+        <div class="chart-box"><canvas id="chTrend"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Inversión por proyecto (USD)</h2>
+        </div>
+        <div class="chart-box"><canvas id="chProj"></canvas></div>
+      </div>
     </section>
+
     <section class="charts-grid-2">
-      <div class="card"><div class="card-head"><h2>Leads y CPL por proyecto</h2></div><div class="chart-box sm"><canvas id="chCpl"></canvas></div></div>
-      <div class="card"><div class="card-head"><h2>Inversión por tipo de resultado</h2></div><div class="chart-box sm"><canvas id="chType"></canvas></div></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Leads y CPL por proyecto</h2>
+        </div>
+        <div class="chart-box sm"><canvas id="chCpl"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Inversión por tipo de resultado</h2>
+        </div>
+        <div class="chart-box sm"><canvas id="chType"></canvas></div>
+      </div>
     </section>
+
     <section class="card">
-      <div class="card-head"><h2>Detalle de campañas</h2><span id="tblCount" class="sub"></span></div>
+      <div class="card-head">
+        <h2>Detalle de campañas</h2>
+        <span id="tblCount" class="sub"></span>
+      </div>
       <div class="table-wrap">
         <table id="tbl">
           <thead>
             <tr>
-              <th data-k="ym">Mes</th><th data-k="p">Proyecto</th><th data-k="c">Campaña</th><th data-k="tr">Tipo de resultado</th><th data-k="st">Estado</th>
-              <th data-k="sp" class="num">Inversión (USD)</th><th data-k="res" class="num">Resultados</th><th data-k="cpr" class="num">Costo / Res.</th>
-              <th data-k="im" class="num">Impresiones</th><th data-k="cl" class="num">Clics</th><th data-k="cpm" class="num">CPM</th>
+              <th data-k="ym">Mes</th>
+              <th data-k="p">Proyecto</th>
+              <th data-k="c">Campaña</th>
+              <th data-k="tr">Tipo de resultado</th>
+              <th data-k="st">Estado</th>
+              <th data-k="sp" class="num">Inversión (USD)</th>
+              <th data-k="res" class="num">Resultados</th>
+              <th data-k="cpr" class="num">Costo / Res.</th>
+              <th data-k="im" class="num">Impresiones</th>
+              <th data-k="cl" class="num">Clics</th>
+              <th data-k="cpm" class="num">CPM</th>
             </tr>
           </thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <div class="pager"><span id="pageInfo"></span><div class="actions"><button id="prevPage" type="button">Anterior</button><button id="nextPage" type="button">Siguiente</button></div></div>
+      <div class="pager">
+        <span id="pageInfo"></span>
+        <div class="actions">
+          <button id="prevPage" type="button">Anterior</button>
+          <button id="nextPage" type="button">Siguiente</button>
+        </div>
+      </div>
     </section>
   </div>
+
   <script>
+    const INITIAL_DATA = [{"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.2786, "sp": 15.95, "im": 1137, "rc": 947, "fr": 1.2, "cpm": 14.03, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.3662, "sp": 18.93, "im": 3351, "rc": 2828, "fr": 1.18, "cpm": 5.65, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.21, "im": 15, "rc": 10, "fr": 1.5, "cpm": 14.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-26", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 1.2467, "sp": 7.48, "im": 558, "rc": 473, "fr": 1.18, "cpm": 13.41, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-26", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.364, "sp": 11.82, "im": 1327, "rc": 1121, "fr": 1.18, "cpm": 8.91, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-26", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.06, "im": 3, "rc": 3, "fr": 1.0, "cpm": 20.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-25", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.35, "sp": 11.75, "im": 729, "rc": 603, "fr": 1.21, "cpm": 16.12, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-25", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 5.1975, "sp": 20.79, "im": 2482, "rc": 2091, "fr": 1.19, "cpm": 8.38, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-25", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.01, "im": 1, "rc": 1, "fr": 1.0, "cpm": 10.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-24", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 2.77, "sp": 8.31, "im": 485, "rc": 435, "fr": 1.11, "cpm": 17.13, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-24", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 4.38, "sp": 17.52, "im": 2515, "rc": 2121, "fr": 1.19, "cpm": 6.97, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-24", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.03, "im": 3, "rc": 3, "fr": 1.0, "cpm": 10.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-23", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.12, "im": 5, "rc": 5, "fr": 1.0, "cpm": 24.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-23", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.5529, "sp": 17.87, "im": 833, "rc": 702, "fr": 1.19, "cpm": 21.45, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-23", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.92, "sp": 15.68, "im": 1725, "rc": 1462, "fr": 1.18, "cpm": 9.09, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-22", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 8.2775, "sp": 33.11, "im": 1777, "rc": 1487, "fr": 1.2, "cpm": 18.63, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-22", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.65, "im": 89, "rc": 84, "fr": 1.06, "cpm": 7.3, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-22", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 0.79, "sp": 1.58, "im": 128, "rc": 104, "fr": 1.23, "cpm": 12.34, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-21", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 2.62, "im": 176, "rc": 168, "fr": 1.05, "cpm": 14.89, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-21", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.0, "im": 1, "rc": 1, "fr": 1.0, "cpm": 0.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 0.92, "sp": 0.92, "im": 52, "rc": 50, "fr": 1.04, "cpm": 17.69, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-20", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.52, "im": 17, "rc": 17, "fr": 1.0, "cpm": 30.59, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-20", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 2.02, "sp": 2.02, "im": 201, "rc": 192, "fr": 1.05, "cpm": 10.05, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-19", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.57, "im": 15, "rc": 15, "fr": 1.0, "cpm": 104.67, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-19", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 2.43, "sp": 7.29, "im": 358, "rc": 296, "fr": 1.21, "cpm": 20.36, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-19", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 3.8163, "sp": 30.53, "im": 3583, "rc": 2972, "fr": 1.21, "cpm": 8.52, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-18", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 14.0, "cpr": 2.2779, "sp": 31.89, "im": 3736, "rc": 3156, "fr": 1.18, "cpm": 8.54, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-18", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 14.31, "sp": 14.31, "im": 696, "rc": 588, "fr": 1.18, "cpm": 20.56, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-18", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.5, "im": 12, "rc": 10, "fr": 1.2, "cpm": 41.67, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-17", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.16, "im": 14, "rc": 14, "fr": 1.0, "cpm": 11.43, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-17", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.945, "sp": 15.78, "im": 904, "rc": 733, "fr": 1.23, "cpm": 17.46, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-17", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 5.36, "sp": 32.16, "im": 4226, "rc": 3626, "fr": 1.17, "cpm": 7.61, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-16", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.18, "im": 26, "rc": 24, "fr": 1.08, "cpm": 6.92, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-16", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.574, "sp": 12.87, "im": 744, "rc": 661, "fr": 1.13, "cpm": 17.3, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-16", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 4.3087, "sp": 34.47, "im": 4676, "rc": 3905, "fr": 1.2, "cpm": 7.37, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-15", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.13, "im": 17, "rc": 16, "fr": 1.06, "cpm": 7.65, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-15", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 4.0767, "sp": 12.23, "im": 707, "rc": 605, "fr": 1.17, "cpm": 17.3, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-15", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 12.0, "cpr": 3.2533, "sp": 39.04, "im": 5503, "rc": 4854, "fr": 1.13, "cpm": 7.09, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-14", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.84, "im": 78, "rc": 70, "fr": 1.11, "cpm": 10.77, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-14", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 12.0, "cpr": 2.6917, "sp": 32.3, "im": 6338, "rc": 5755, "fr": 1.1, "cpm": 5.1, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-14", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 5.295, "sp": 10.59, "im": 1042, "rc": 857, "fr": 1.22, "cpm": 10.16, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-14", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 2.14, "sp": 2.14, "im": 506, "rc": 500, "fr": 1.01, "cpm": 4.23, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-14", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.01, "im": 2, "rc": 2, "fr": 1.0, "cpm": 5.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-14", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 2.13, "im": 105, "rc": 99, "fr": 1.06, "cpm": 20.29, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-13", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 4.074, "sp": 20.37, "im": 1385, "rc": 1242, "fr": 1.12, "cpm": 14.71, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-13", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 13.0, "cpr": 2.9531, "sp": 38.39, "im": 7714, "rc": 6830, "fr": 1.13, "cpm": 4.98, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-13", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.03, "im": 2, "rc": 2, "fr": 1.0, "cpm": 15.0, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-13", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.7, "im": 118, "rc": 99, "fr": 1.19, "cpm": 5.93, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-13", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.195, "sp": 12.78, "im": 1306, "rc": 1150, "fr": 1.14, "cpm": 9.79, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-13", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 3.6618, "sp": 40.28, "im": 9297, "rc": 8460, "fr": 1.1, "cpm": 4.33, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-12", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.46, "im": 58, "rc": 50, "fr": 1.16, "cpm": 7.93, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-12", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 3.3617, "sp": 20.17, "im": 1404, "rc": 1211, "fr": 1.16, "cpm": 14.37, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-12", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 6.6333, "sp": 39.8, "im": 7176, "rc": 6272, "fr": 1.14, "cpm": 5.55, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-12", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.03, "im": 5, "rc": 5, "fr": 1.0, "cpm": 6.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.43, "sp": 26.58, "im": 4150, "rc": 3730, "fr": 1.11, "cpm": 6.4, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.4638, "sp": 19.71, "im": 1091, "rc": 993, "fr": 1.1, "cpm": 18.07, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-11", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.884, "sp": 14.42, "im": 1259, "rc": 1164, "fr": 1.08, "cpm": 11.45, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-11", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 5.412, "sp": 27.06, "im": 5055, "rc": 4468, "fr": 1.13, "cpm": 5.35, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-11", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.03, "im": 6, "rc": 6, "fr": 1.0, "cpm": 5.0, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-11", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.01, "im": 91, "rc": 82, "fr": 1.11, "cpm": 11.1, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-11", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 4.01, "sp": 8.02, "im": 860, "rc": 779, "fr": 1.1, "cpm": 9.33, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-11", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 5.0157, "sp": 35.11, "im": 6750, "rc": 6156, "fr": 1.1, "cpm": 5.2, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-10", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.9283, "sp": 17.57, "im": 1492, "rc": 1368, "fr": 1.09, "cpm": 11.78, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-10", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 10.0, "cpr": 2.346, "sp": 23.46, "im": 3889, "rc": 3426, "fr": 1.14, "cpm": 6.03, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-10", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.04, "im": 10, "rc": 10, "fr": 1.0, "cpm": 4.0, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-10", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.49, "im": 112, "rc": 100, "fr": 1.12, "cpm": 13.3, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-10", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.344, "sp": 11.72, "im": 956, "rc": 850, "fr": 1.12, "cpm": 12.26, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-10", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 13.0, "cpr": 2.7969, "sp": 36.36, "im": 5800, "rc": 5244, "fr": 1.11, "cpm": 6.27, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-09", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.08, "im": 116, "rc": 105, "fr": 1.1, "cpm": 9.31, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-09", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 4.4122, "sp": 39.71, "im": 4495, "rc": 4032, "fr": 1.11, "cpm": 8.83, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-09", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 11.51, "im": 865, "rc": 828, "fr": 1.04, "cpm": 13.31, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-09", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.25, "im": 29, "rc": 27, "fr": 1.07, "cpm": 8.62, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-09", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 10.0, "cpr": 2.36, "sp": 23.6, "im": 1714, "rc": 1558, "fr": 1.1, "cpm": 13.77, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-09", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 3.4129, "sp": 23.89, "im": 3623, "rc": 3152, "fr": 1.15, "cpm": 6.59, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-08", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 2.08, "im": 209, "rc": 172, "fr": 1.22, "cpm": 9.95, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-08", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 12.0, "cpr": 3.9142, "sp": 46.97, "im": 6306, "rc": 5534, "fr": 1.14, "cpm": 7.45, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-08", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 2.7933, "sp": 8.38, "im": 762, "rc": 726, "fr": 1.05, "cpm": 11.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-08", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.01, "im": 3, "rc": 3, "fr": 1.0, "cpm": 3.33, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-08", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 5.2917, "sp": 31.75, "im": 3781, "rc": 3245, "fr": 1.17, "cpm": 8.4, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-08", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 5.058, "sp": 25.29, "im": 1786, "rc": 1604, "fr": 1.11, "cpm": 14.16, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-07", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 10.0, "cpr": 3.894, "sp": 38.94, "im": 3316, "rc": 2977, "fr": 1.11, "cpm": 11.74, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-07", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 5.355, "sp": 10.71, "im": 1323, "rc": 1232, "fr": 1.07, "cpm": 8.1, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-07", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.11, "im": 123, "rc": 101, "fr": 1.22, "cpm": 9.02, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-07", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 2.88, "sp": 2.88, "im": 237, "rc": 227, "fr": 1.04, "cpm": 12.15, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-07", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 12.0, "cpr": 3.6875, "sp": 44.25, "im": 6278, "rc": 5425, "fr": 1.16, "cpm": 7.05, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-06", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 1.76, "sp": 1.76, "im": 194, "rc": 160, "fr": 1.21, "cpm": 9.07, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-06", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 13.0, "cpr": 4.0508, "sp": 52.66, "im": 6440, "rc": 5213, "fr": 1.24, "cpm": 8.18, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-06", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 2.08, "sp": 4.16, "im": 402, "rc": 383, "fr": 1.05, "cpm": 10.35, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-06", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 1.6175, "sp": 6.47, "im": 710, "rc": 667, "fr": 1.06, "cpm": 9.11, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-06", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.01, "im": 2, "rc": 2, "fr": 1.0, "cpm": 5.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-06", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 6.6711, "sp": 60.04, "im": 4437, "rc": 4015, "fr": 1.11, "cpm": 13.53, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 7.446, "sp": 37.23, "im": 3182, "rc": 2722, "fr": 1.17, "cpm": 11.7, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-05", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 8.15, "im": 820, "rc": 721, "fr": 1.14, "cpm": 9.94, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-05", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 2.67, "sp": 2.67, "im": 214, "rc": 165, "fr": 1.3, "cpm": 12.48, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-05", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 11.78, "sp": 11.78, "im": 947, "rc": 852, "fr": 1.11, "cpm": 12.44, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-05", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 17.0, "cpr": 2.8159, "sp": 47.87, "im": 4522, "rc": 3843, "fr": 1.18, "cpm": 10.59, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-04", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 0.56, "sp": 1.12, "im": 114, "rc": 93, "fr": 1.23, "cpm": 9.82, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-04", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 6.1917, "sp": 37.15, "im": 3721, "rc": 3228, "fr": 1.15, "cpm": 9.98, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-04", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.758, "sp": 13.79, "im": 880, "rc": 800, "fr": 1.1, "cpm": 15.67, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-04", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.0, "im": 1, "rc": 1, "fr": 1.0, "cpm": 0.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-04", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 8.3, "sp": 8.3, "im": 756, "rc": 692, "fr": 1.09, "cpm": 10.98, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-04", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 4.6257, "sp": 32.38, "im": 2617, "rc": 2243, "fr": 1.17, "cpm": 12.37, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-03", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 6.2886, "sp": 44.02, "im": 4024, "rc": 3349, "fr": 1.2, "cpm": 10.94, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-03", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 4.75, "sp": 9.5, "im": 936, "rc": 819, "fr": 1.14, "cpm": 10.15, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-03", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.0, "im": 1, "rc": 1, "fr": 1.0, "cpm": 0.0, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-03", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.27, "im": 28, "rc": 25, "fr": 1.12, "cpm": 9.64, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-03", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 5.2233, "sp": 15.67, "im": 1297, "rc": 1178, "fr": 1.1, "cpm": 12.08, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-03", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 5.5471, "sp": 38.83, "im": 5236, "rc": 4259, "fr": 1.23, "cpm": 7.42, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-02", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 3.4567, "sp": 31.11, "im": 4532, "rc": 3852, "fr": 1.18, "cpm": 6.86, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-02", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 3.3122, "sp": 29.81, "im": 2673, "rc": 2258, "fr": 1.18, "cpm": 11.15, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-02", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 3.22, "im": 317, "rc": 300, "fr": 1.06, "cpm": 10.16, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-02", "st": "active", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.71, "im": 113, "rc": 103, "fr": 1.1, "cpm": 6.28, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-02", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 3.2, "sp": 9.6, "im": 1319, "rc": 1209, "fr": 1.09, "cpm": 7.28, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-11", "m": "2026-11-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.535, "sp": 14.14, "im": 830, "rc": 727, "fr": 1.14, "cpm": 17.04, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-11", "m": "2026-11-30", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 1.5, "im": 95, "rc": 85, "fr": 1.12, "cpm": 15.79, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-11", "m": "2026-11-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.0078, "sp": 18.07, "im": 1579, "rc": 1330, "fr": 1.19, "cpm": 11.44, "cl": 0}];
+
     window.addEventListener("error", (ev) => {
       const el = document.getElementById("status");
       if (el) el.textContent = "Error JS: " + ev.message + " (línea " + ev.lineno + ")";
     });
-    const INITIAL_DATA = /* Usa el archivo adjunto index_github_ready.html para los 116 registros completos sin truncar */;
-    /* Nota: para evitar cortes en el chat, sube directamente index_github_ready.html como index.html en tu repo. */
+
+    const PALETTE = ["#2c4ec4", "#1f9d55", "#d98a1c", "#64748b", "#0d9488", "#d9383a", "#7c3aed"];
+    const LEAD_TYPES = new Set([
+      "Clientes potenciales",
+      "Clientes potenciales (formulario)",
+      "Clientes potenciales en Meta"
+    ]);
+    const PAGE_SIZE = 25;
+
+    let rawData = INITIAL_DATA.slice();
+    let filtered = [];
+    let sortKey = "sp";
+    let sortDir = "desc";
+    let page = 1;
+    let charts = {};
+
+    const $ = id => document.getElementById(id);
+    const fmtUSD = n => "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtInt = n => Math.round(Number(n) || 0).toLocaleString("en-US");
+    const fmtDec = (n, d = 2) => (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function isLeadRow(r) {
+      return LEAD_TYPES.has(r.tr);
+    }
+
+    function shortType(t) {
+      if (!t) return "Sin tipo";
+      if (t.startsWith("actions:grouped_pixel")) return "Conversión personalizada";
+      return t;
+    }
+
+    const selectedFilters = {
+      p: new Set(),
+      ym: new Set(),
+      tr: new Set(),
+      st: new Set()
+    };
+
+    function buildMultiSelect(rootId, key, items) {
+      const root = $(rootId);
+      const btn = root.querySelector(".ms-btn");
+      const textEl = root.querySelector(".ms-text");
+      const menu = root.querySelector(".ms-menu");
+
+      const validSet = new Set(items);
+      selectedFilters[key] = new Set([...selectedFilters[key]].filter(v => validSet.has(v)));
+
+      const syncLabel = () => {
+        const vals = [...selectedFilters[key]];
+        if (!vals.length) textEl.textContent = "Todos";
+        else if (vals.length === 1) textEl.textContent = key === "tr" ? shortType(vals[0]) : vals[0];
+        else textEl.textContent = `${vals.length} seleccionados`;
+      };
+
+      const renderMenu = () => {
+        menu.innerHTML = `
+          <div class="ms-actions">
+            <button type="button" data-act="all">Seleccionar todo</button>
+            <button type="button" data-act="clear">Limpiar</button>
+          </div>
+          ${items.map(v => {
+            const label = key === "tr" ? shortType(v) : v;
+            const checked = selectedFilters[key].has(v) ? "checked" : "";
+            return `<label class="ms-opt" title="${esc(label)}">
+              <input type="checkbox" value="${esc(v)}" ${checked}>
+              <span class="ms-text">${esc(label)}</span>
+            </label>`;
+          }).join("")}
+        `;
+
+        menu.querySelector('[data-act="all"]').onclick = () => {
+          selectedFilters[key] = new Set(items);
+          renderMenu();
+          syncLabel();
+          applyFilters();
+        };
+        menu.querySelector('[data-act="clear"]').onclick = () => {
+          selectedFilters[key].clear();
+          renderMenu();
+          syncLabel();
+          applyFilters();
+        };
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.onchange = () => {
+            if (cb.checked) selectedFilters[key].add(cb.value);
+            else selectedFilters[key].delete(cb.value);
+            syncLabel();
+            applyFilters();
+          };
+        });
+      };
+
+      btn.onclick = e => {
+        e.stopPropagation();
+        const isOpen = root.classList.contains("open");
+        document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
+        if (!isOpen) root.classList.add("open");
+      };
+
+      renderMenu();
+      syncLabel();
+    }
+
+    function populateFilters() {
+      const projs = [...new Set(rawData.map(r => r.p))].filter(Boolean).sort();
+      const months = [...new Set(rawData.map(r => r.ym))].filter(Boolean).sort();
+      const types = [...new Set(rawData.map(r => r.tr))].filter(Boolean).sort();
+      const statuses = [...new Set(rawData.map(r => r.st))].filter(Boolean).sort();
+
+      buildMultiSelect("fProj", "p", projs);
+      buildMultiSelect("fMonth", "ym", months);
+      buildMultiSelect("fType", "tr", types);
+      buildMultiSelect("fStatus", "st", statuses);
+    }
+
+    function applyFilters() {
+      const fp = selectedFilters.p;
+      const fm = selectedFilters.ym;
+      const ft = selectedFilters.tr;
+      const fs = selectedFilters.st;
+      const q = $("fSearch").value.trim().toLowerCase();
+
+      filtered = rawData.filter(r => {
+        if (fp.size && !fp.has(r.p)) return false;
+        if (fm.size && !fm.has(r.ym)) return false;
+        if (ft.size && !ft.has(r.tr)) return false;
+        if (fs.size && !fs.has(r.st)) return false;
+        if (q && !r.c.toLowerCase().includes(q) && !r.p.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      page = 1;
+      sortAndRender();
+    }
+
+    function sortAndRender() {
+      const dir = sortDir === "asc" ? 1 : -1;
+      filtered.sort((a, b) => {
+        const va = a[sortKey] ?? "";
+        const vb = b[sortKey] ?? "";
+        if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+        return String(va).localeCompare(String(vb), "es") * dir;
+      });
+
+      renderKPIs();
+      renderCharts();
+      renderTable();
+
+      const months = [...new Set(filtered.map(r => r.ym))].filter(Boolean).sort();
+      const range = months.length ? `${months[0]} a ${months[months.length - 1]}` : "sin registros";
+      $("status").textContent = `${filtered.length} registros con actividad · Periodo: ${range}`;
+    }
+
+    function renderKPIs() {
+      let spend = 0, impr = 0, reach = 0, clicks = 0, leadSpend = 0, leads = 0;
+      filtered.forEach(r => {
+        spend += r.sp;
+        impr += r.im;
+        reach += r.rc;
+        clicks += r.cl;
+        if (isLeadRow(r)) {
+          leadSpend += r.sp;
+          leads += r.res;
+        }
+      });
+
+      const cpl = leads > 0 ? leadSpend / leads : 0;
+      const ctr = impr > 0 ? (clicks / impr) * 100 : 0;
+      const cpm = impr > 0 ? (spend / impr) * 1000 : 0;
+
+      const cards = [
+        { l: "Inversión total (USD)", v: fmtUSD(spend), s: `${filtered.length} campañas/periodos`, cls: "ac" },
+        { l: "Leads totales", v: fmtInt(leads), s: "Formularios + Meta + Clientes pot.", cls: "ok" },
+        { l: "CPL promedio", v: leads > 0 ? fmtUSD(cpl) : "—", s: `Sobre ${fmtUSD(leadSpend)} en leads`, cls: "" },
+        { l: "Impresiones", v: fmtInt(impr), s: `CPM: ${fmtUSD(cpm)}`, cls: "" },
+        { l: "Alcance acumulado", v: fmtInt(reach), s: "Suma de periodos filtrados", cls: "" },
+        { l: "Clics en enlace", v: fmtInt(clicks), s: `CTR: ${fmtDec(ctr, 2)}%`, cls: "" }
+      ];
+
+      $("kpis").innerHTML = cards.map(c => `
+        <div class="kpi">
+          <div class="kpi-lbl">${c.l}</div>
+          <div class="kpi-val ${c.cls}">${c.v}</div>
+          <div class="kpi-sub">${c.s}</div>
+        </div>
+      `).join("");
+    }
+
+    function destroyChart(key) {
+      if (charts[key]) { charts[key].destroy(); delete charts[key]; }
+    }
+
+    if (window.ChartDataLabels) {
+      Chart.register(ChartDataLabels);
+    }
+
+    function renderCharts() {
+      const textCol = getComputedStyle(document.documentElement).getPropertyValue("--mu").trim() || "#667085";
+      const txCol = getComputedStyle(document.documentElement).getPropertyValue("--tx").trim() || "#182230";
+      const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--ln").trim() || "#e4e7ec";
+      const fmtShortUSD = v => {
+        if (v >= 1000) return "$" + (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + "k";
+        return "$" + Math.round(v);
+      };
+
+      // 1. Trend by month (YYYY-MM)
+      const byMonth = {};
+      filtered.forEach(r => {
+        if (!r.ym) return;
+        if (!byMonth[r.ym]) byMonth[r.ym] = { sp: 0, leads: 0 };
+        byMonth[r.ym].sp += r.sp;
+        if (isLeadRow(r)) byMonth[r.ym].leads += r.res;
+      });
+      const mLabels = Object.keys(byMonth).sort();
+      const mSpend = mLabels.map(k => +byMonth[k].sp.toFixed(2));
+      const mLeads = mLabels.map(k => Math.round(byMonth[k].leads));
+
+      destroyChart("trend");
+      charts.trend = new Chart($("chTrend"), {
+        data: {
+          labels: mLabels,
+          datasets: [
+            {
+              type: "bar",
+              label: "Inversión (USD)",
+              data: mSpend,
+              backgroundColor: "rgba(44, 78, 196, 0.78)",
+              borderRadius: 4,
+              yAxisID: "y",
+              datalabels: {
+                anchor: "end",
+                align: "top",
+                offset: 2,
+                color: textCol,
+                font: { size: 9, weight: "600" },
+                formatter: v => v > 0 ? fmtShortUSD(v) : ""
+              }
+            },
+            {
+              type: "line",
+              label: "Leads",
+              data: mLeads,
+              borderColor: "#1f9d55",
+              backgroundColor: "#1f9d55",
+              tension: 0.3,
+              pointRadius: 3,
+              yAxisID: "y1",
+              datalabels: {
+                anchor: "end",
+                align: "top",
+                offset: 4,
+                color: "#1f9d55",
+                backgroundColor: "rgba(255,255,255,0.85)",
+                borderRadius: 3,
+                padding: { top: 1, bottom: 1, left: 2, right: 2 },
+                font: { size: 9, weight: "700" },
+                formatter: v => v > 0 ? fmtInt(v) : ""
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 18 } },
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { labels: { color: textCol, boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: textCol }, grid: { display: false } },
+            y: { position: "left", ticks: { color: textCol, callback: v => "$" + v }, grid: { color: gridCol } },
+            y1: { position: "right", ticks: { color: textCol }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 2. Spend by project
+      const byProj = {};
+      filtered.forEach(r => {
+        if (!byProj[r.p]) byProj[r.p] = { sp: 0, leadSp: 0, leads: 0 };
+        byProj[r.p].sp += r.sp;
+        if (isLeadRow(r)) {
+          byProj[r.p].leadSp += r.sp;
+          byProj[r.p].leads += r.res;
+        }
+      });
+      const pEntries = Object.entries(byProj).sort((a, b) => b[1].sp - a[1].sp);
+
+      destroyChart("proj");
+      charts.proj = new Chart($("chProj"), {
+        type: "doughnut",
+        data: {
+          labels: pEntries.map(e => e[0]),
+          datasets: [{
+            data: pEntries.map(e => +e[1].sp.toFixed(2)),
+            backgroundColor: PALETTE,
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "60%",
+          plugins: {
+            legend: { position: "bottom", labels: { color: textCol, boxWidth: 11 } },
+            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmtUSD(ctx.parsed)}` } },
+            datalabels: {
+              color: "#ffffff",
+              font: { size: 11, weight: "700" },
+              textAlign: "center",
+              formatter: (value, ctx) => {
+                const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                if (!value || !total) return "";
+                const pct = ((value / total) * 100).toFixed(1) + "%";
+                return `${fmtUSD(value)}\n(${pct})`;
+              }
+            }
+          }
+        }
+      });
+
+      // 3. Leads & CPL by project
+      destroyChart("cpl");
+      charts.cpl = new Chart($("chCpl"), {
+        data: {
+          labels: pEntries.map(e => e[0]),
+          datasets: [
+            {
+              type: "bar",
+              label: "Leads",
+              data: pEntries.map(e => Math.round(e[1].leads)),
+              backgroundColor: "rgba(31, 157, 85, 0.8)",
+              borderRadius: 4,
+              yAxisID: "y",
+              datalabels: {
+                anchor: "end",
+                align: "top",
+                offset: 2,
+                color: "#1f9d55",
+                font: { size: 11, weight: "700" },
+                formatter: v => v > 0 ? fmtInt(v) : ""
+              }
+            },
+            {
+              type: "line",
+              label: "CPL (USD)",
+              data: pEntries.map(e => e[1].leads > 0 ? +(e[1].leadSp / e[1].leads).toFixed(2) : 0),
+              borderColor: "#d98a1c",
+              backgroundColor: "#d98a1c",
+              tension: 0.25,
+              pointRadius: 4,
+              yAxisID: "y1",
+              datalabels: {
+                anchor: "center",
+                align: "top",
+                offset: 8,
+                color: "#ffffff",
+                backgroundColor: "#d98a1c",
+                borderRadius: 4,
+                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                font: { size: 10, weight: "700" },
+                formatter: v => v > 0 ? fmtUSD(v) : ""
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 22 } },
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { labels: { color: textCol, boxWidth: 12 } } },
+          scales: {
+            x: { ticks: { color: textCol }, grid: { display: false } },
+            y: { position: "left", grace: "15%", ticks: { color: textCol }, grid: { color: gridCol } },
+            y1: { position: "right", ticks: { color: textCol, callback: v => "$" + v }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 4. Spend by result type
+      const byType = {};
+      filtered.forEach(r => {
+        const k = shortType(r.tr);
+        byType[k] = (byType[k] || 0) + r.sp;
+      });
+      const tEntries = Object.entries(byType).sort((a, b) => b[1] - a[1]);
+
+      destroyChart("type");
+      charts.type = new Chart($("chType"), {
+        type: "bar",
+        data: {
+          labels: tEntries.map(e => e[0]),
+          datasets: [{
+            label: "Inversión (USD)",
+            data: tEntries.map(e => +e[1].toFixed(2)),
+            backgroundColor: PALETTE,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 65 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => fmtUSD(ctx.parsed.x) } },
+            datalabels: {
+              anchor: "end",
+              align: "right",
+              offset: 4,
+              color: txCol,
+              font: { size: 11, weight: "600" },
+              formatter: v => v > 0 ? fmtUSD(v) : ""
+            }
+          },
+          scales: {
+            x: { grace: "15%", ticks: { color: textCol, callback: v => "$" + v }, grid: { color: gridCol } },
+            y: { ticks: { color: textCol }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function renderTable() {
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      $("tblCount").textContent = `${total} fila${total === 1 ? "" : "s"}`;
+      $("pageInfo").textContent = total ? `Mostrando ${start + 1}–${Math.min(start + PAGE_SIZE, total)} de ${total}` : "Sin resultados";
+      $("prevPage").disabled = page <= 1;
+      $("nextPage").disabled = page >= totalPages;
+
+      $("tbody").innerHTML = slice.map(r => {
+        const stCls = r.st === "active" ? "active" : (r.st === "completed" ? "completed" : "");
+        return `<tr>
+          <td>${esc(r.ym)}</td>
+          <td><b>${esc(r.p)}</b></td>
+          <td>${esc(r.c)}</td>
+          <td>${esc(shortType(r.tr))}</td>
+          <td><span class="pill ${stCls}">${esc(r.st || "—")}</span></td>
+          <td class="num">${fmtUSD(r.sp)}</td>
+          <td class="num">${r.res > 0 ? fmtDec(r.res, r.res % 1 === 0 ? 0 : 2) : "—"}</td>
+          <td class="num">${r.cpr > 0 ? fmtUSD(r.cpr) : "—"}</td>
+          <td class="num">${fmtInt(r.im)}</td>
+          <td class="num">${fmtInt(r.cl)}</td>
+          <td class="num">${r.cpm > 0 ? fmtUSD(r.cpm) : "—"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function exportXls() {
+      const rows = filtered.map(r => `<tr>
+        <td>${esc(r.ym)}</td>
+        <td>${esc(r.m)}</td>
+        <td>${esc(r.p)}</td>
+        <td>${esc(r.c)}</td>
+        <td>${esc(r.tr)}</td>
+        <td>${esc(r.st)}</td>
+        <td>${r.sp}</td>
+        <td>${r.res}</td>
+        <td>${r.cpr}</td>
+        <td>${r.im}</td>
+        <td>${r.rc}</td>
+        <td>${r.cl}</td>
+        <td>${r.cpm}</td>
+      </tr>`).join("");
+
+      const html = `<!doctype html><html><head><meta charset="utf-8"></head><body>
+        <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;">
+          <thead>
+            <tr style="background:#2c4ec4;color:#fff;">
+              <th>Mes (YYYY-MM)</th><th>Periodo</th><th>Proyecto</th><th>Campaña</th>
+              <th>Tipo de resultado</th><th>Estado</th><th>Inversión (USD)</th>
+              <th>Resultados</th><th>Costo por resultado</th><th>Impresiones</th>
+              <th>Alcance</th><th>Clics</th><th>CPM</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table></body></html>`;
+
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `analisis-campanas-${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function inferProject(camp) {
+      const s = String(camp || "").toLowerCase();
+      if (s.includes("máximo") || s.includes("maximo")) return "Máximo";
+      if (s.includes("anden")) return "Anden";
+      return "Sin proyecto";
+    }
+
+    function handleUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array", cellDates: true });
+        const sheet = wb.Sheets[wb.SheetNames[0]];
+        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+        const parsed = [];
+
+        json.forEach(row => {
+          const sp = parseFloat(row["Monto gastado (USD)"] ?? row["Importe gastado (USD)"]) || 0;
+          const im = parseInt(row["Impresiones"], 10) || 0;
+          const rc = parseInt(row["Alcance"], 10) || 0;
+          const res = parseFloat(row["Resultados"]) || 0;
+          const cl = parseInt(row["Clics en el enlace"], 10) || 0;
+          if (sp === 0 && im === 0 && res === 0 && cl === 0) return;
+
+          const dayRaw = row["Día"] ?? row["Inicio del informe"] ?? row["Mes"] ?? "";
+          let dayStr = "";
+          if (dayRaw instanceof Date && !isNaN(dayRaw)) {
+            dayStr = dayRaw.toISOString().slice(0, 10);
+          } else {
+            dayStr = String(dayRaw).trim();
+          }
+          const ym = dayStr.length >= 7 ? dayStr.slice(0, 7) : "";
+          const camp = String(row["Nombre de la campaña"] || "").trim();
+          const cpr = parseFloat(row["Costo por resultado"]) || (res > 0 ? sp / res : 0);
+          const cpm = parseFloat(row["CPM (costo por mil impresiones)"]) || (im > 0 ? (sp / im) * 1000 : 0);
+
+          parsed.push({
+            c: camp,
+            p: String(row["Proyecto"] || inferProject(camp)).trim(),
+            ym,
+            m: dayStr,
+            st: String(row["Estado de la entrega"] || "").trim(),
+            tr: String(row["Tipo de resultado"] || "").trim(),
+            res: +res.toFixed(2),
+            cpr: +cpr.toFixed(4),
+            sp: +sp.toFixed(2),
+            im,
+            rc,
+            fr: +(parseFloat(row["Frecuencia"]) || 0).toFixed(2),
+            cpm: +cpm.toFixed(2),
+            cl
+          });
+        });
+
+        rawData = parsed;
+        populateFilters();
+        applyFilters();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".ms")) {
+        document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
+      }
+    });
+    $("fSearch").addEventListener("input", applyFilters);
+    $("resetBtn").addEventListener("click", () => {
+      selectedFilters.p.clear();
+      selectedFilters.ym.clear();
+      selectedFilters.tr.clear();
+      selectedFilters.st.clear();
+      $("fSearch").value = "";
+      populateFilters();
+      applyFilters();
+    });
+    $("prevPage").addEventListener("click", () => { page--; renderTable(); });
+    $("nextPage").addEventListener("click", () => { page++; renderTable(); });
+    $("exportBtn").addEventListener("click", exportXls);
+    $("uploadBtn").addEventListener("click", () => $("fileUpload").click());
+    $("fileUpload").addEventListener("change", e => handleUpload(e.target.files[0]));
+
+    document.querySelectorAll("#tbl th[data-k]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.k;
+        if (sortKey === k) sortDir = sortDir === "asc" ? "desc" : "asc";
+        else { sortKey = k; sortDir = (k === "sp" || k === "res" || k === "im" || k === "cl") ? "desc" : "asc"; }
+        sortAndRender();
+      });
+    });
+
+    populateFilters();
+    applyFilters();
   </script>
 </body>
 </html>
