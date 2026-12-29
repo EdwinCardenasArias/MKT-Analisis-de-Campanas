@@ -18,8 +18,6 @@
       --ac: #2c4ec4;
       --ac-soft: rgba(44, 78, 196, 0.08);
       --ok: #1f9d55;
-      --am: #d98a1c;
-      --hi: #d9383a;
       --sh: 0 1px 2px rgba(16, 24, 40, 0.05);
     }
     @media (prefers-color-scheme: dark) {
@@ -33,8 +31,6 @@
         --ac: #7c9bff;
         --ac-soft: rgba(124, 155, 255, 0.14);
         --ok: #4ade80;
-        --am: #f0a84b;
-        --hi: #ff6b6b;
         --sh: none;
       }
     }
@@ -46,237 +42,69 @@
       padding: 20px;
     }
     .container { max-width: 1380px; margin: 0 auto; }
-    .top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
     h1 { margin: 0 0 2px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .sub { color: var(--mu); font-size: 13px; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, select, input {
-      font: inherit;
-      color: var(--tx);
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 7px;
-      padding: 7px 10px;
-      box-shadow: var(--sh);
+      font: inherit; color: var(--tx); background: var(--card);
+      border: 1px solid var(--ln); border-radius: 7px; padding: 7px 10px; box-shadow: var(--sh);
     }
     button { cursor: pointer; font-weight: 500; transition: border-color .15s, background .15s; }
     button:hover { border-color: var(--ac); }
     button.pri { background: var(--ac); color: #fff; border-color: var(--ac); }
-    button.pri:hover { opacity: 0.92; }
     .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
-      box-shadow: var(--sh);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: var(--card); border: 1px solid var(--ln); border-radius: 10px;
+      padding: 12px; margin-bottom: 16px; box-shadow: var(--sh);
     }
-    /* Multiselect dropdown */
     .filters label.f-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mu);
-      font-weight: 600;
-      min-width: 165px;
+      display: flex; flex-direction: column; gap: 3px; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--mu); font-weight: 600; min-width: 165px;
     }
     .ms { position: relative; }
     .ms-btn {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 400;
-      text-transform: none;
-      letter-spacing: 0;
-      text-align: left;
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; text-align: left;
     }
     .ms-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ms-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      min-width: 240px;
-      max-width: 320px;
-      max-height: 280px;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 9px;
-      box-shadow: 0 12px 28px rgba(16, 24, 40, 0.16);
-      padding: 6px;
-      z-index: 60;
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 400;
+      display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 240px; max-width: 320px;
+      max-height: 280px; overflow-y: auto; background: var(--card); border: 1px solid var(--ln);
+      border-radius: 9px; box-shadow: 0 12px 28px rgba(16, 24, 40, 0.16); padding: 6px; z-index: 60;
+      text-transform: none; letter-spacing: 0; font-weight: 400;
     }
     .ms.open .ms-menu { display: block; }
-    .ms-actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 3px 6px 7px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid var(--ln);
-      font-size: 12px;
-    }
-    .ms-actions button {
-      border: 0;
-      background: none;
-      box-shadow: none;
-      padding: 0;
-      color: var(--ac);
-      font-weight: 600;
-    }
-    .ms-opt {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 13px;
-      color: var(--tx);
-      cursor: pointer;
-      user-select: none;
-    }
+    .ms-actions { display: flex; justify-content: space-between; gap: 8px; padding: 3px 6px 7px; margin-bottom: 4px; border-bottom: 1px solid var(--ln); font-size: 12px; }
+    .ms-actions button { border: 0; background: none; box-shadow: none; padding: 0; color: var(--ac); font-weight: 600; }
+    .ms-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13px; color: var(--tx); cursor: pointer; }
     .ms-opt:hover { background: var(--ac-soft); }
     .ms-opt input { margin: 0; box-shadow: none; }
-
-    .filters label.legacy-unused {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mu);
-      font-weight: 600;
-    }
     .filters label.grow { flex: 1; min-width: 180px; }
-    .filters select, .filters input { font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 400; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 10px;
-      padding: 14px 16px;
-      box-shadow: var(--sh);
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--ln); border-radius: 10px; padding: 14px 16px; box-shadow: var(--sh); }
     .kpi-lbl { font-size: 12px; color: var(--mu); font-weight: 500; margin-bottom: 6px; }
     .kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
     .kpi-val.ac { color: var(--ac); }
     .kpi-val.ok { color: var(--ok); }
     .kpi-sub { font-size: 11.5px; color: var(--mu); margin-top: 5px; }
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .charts-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 980px) {
-      .charts-grid, .charts-grid-2 { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--ln);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: var(--sh);
-    }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .card h2 {
-      margin: 0;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--mu);
-      font-weight: 600;
-    }
+    .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .charts-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 980px) { .charts-grid, .charts-grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--ln); border-radius: 10px; padding: 16px; box-shadow: var(--sh); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mu); font-weight: 600; }
     .chart-box { position: relative; height: 270px; width: 100%; }
     .chart-box.sm { height: 250px; }
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 920px;
-      font-size: 13px;
-    }
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--ln);
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--mu);
-      background: var(--bg);
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-    th:hover { color: var(--tx); }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--ln); text-align: left; vertical-align: middle; }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--mu); background: var(--bg); cursor: pointer; user-select: none; white-space: nowrap; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     tbody tr:hover { background: var(--ac-soft); }
-    .pill {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--bg);
-      border: 1px solid var(--ln);
-      color: var(--mu);
-      white-space: nowrap;
-    }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--bg); border: 1px solid var(--ln); color: var(--mu); white-space: nowrap; }
     .pill.active { color: var(--ok); border-color: rgba(31,157,85,.35); background: rgba(31,157,85,.08); }
-    .pill.completed { color: var(--ac); border-color: rgba(44,78,196,.3); background: var(--ac-soft); }
-    .pager {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--mu);
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--mu); gap: 8px; flex-wrap: wrap; }
     .file-input { display: none; }
   </style>
 </head>
@@ -296,28 +124,16 @@
 
     <section class="filters" aria-label="Filtros">
       <label class="f-field">Proyecto
-        <div class="ms" id="fProj" data-key="p">
-          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-          <div class="ms-menu"></div>
-        </div>
+        <div class="ms" id="fProj" data-key="p"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div>
       </label>
       <label class="f-field">Mes
-        <div class="ms" id="fMonth" data-key="ym">
-          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-          <div class="ms-menu"></div>
-        </div>
+        <div class="ms" id="fMonth" data-key="ym"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div>
       </label>
       <label class="f-field">Tipo de resultado
-        <div class="ms" id="fType" data-key="tr">
-          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-          <div class="ms-menu"></div>
-        </div>
+        <div class="ms" id="fType" data-key="tr"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div>
       </label>
       <label class="f-field">Estado
-        <div class="ms" id="fStatus" data-key="st">
-          <button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button>
-          <div class="ms-menu"></div>
-        </div>
+        <div class="ms" id="fStatus" data-key="st"><button type="button" class="ms-btn"><span class="ms-text">Todos</span><span>▾</span></button><div class="ms-menu"></div></div>
       </label>
       <label class="grow">Buscar campaña
         <input id="fSearch" type="search" placeholder="Nombre de campaña…">
@@ -328,40 +144,17 @@
     <section id="kpis" class="kpi-grid"></section>
 
     <section class="charts-grid">
-      <div class="card">
-        <div class="card-head">
-          <h2>Evolución mensual: Inversión (USD) vs. Leads</h2>
-        </div>
-        <div class="chart-box"><canvas id="chTrend"></canvas></div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Inversión por proyecto (USD)</h2>
-        </div>
-        <div class="chart-box"><canvas id="chProj"></canvas></div>
-      </div>
+      <div class="card"><div class="card-head"><h2>Evolución mensual: Inversión (USD) vs. Leads</h2></div><div class="chart-box"><canvas id="chTrend"></canvas></div></div>
+      <div class="card"><div class="card-head"><h2>Inversión por proyecto (USD)</h2></div><div class="chart-box"><canvas id="chProj"></canvas></div></div>
     </section>
 
     <section class="charts-grid-2">
-      <div class="card">
-        <div class="card-head">
-          <h2>Leads y CPL por proyecto</h2>
-        </div>
-        <div class="chart-box sm"><canvas id="chCpl"></canvas></div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <h2>Inversión por tipo de resultado</h2>
-        </div>
-        <div class="chart-box sm"><canvas id="chType"></canvas></div>
-      </div>
+      <div class="card"><div class="card-head"><h2>Leads y CPL por proyecto</h2></div><div class="chart-box sm"><canvas id="chCpl"></canvas></div></div>
+      <div class="card"><div class="card-head"><h2>Inversión por tipo de resultado</h2></div><div class="chart-box sm"><canvas id="chType"></canvas></div></div>
     </section>
 
     <section class="card">
-      <div class="card-head">
-        <h2>Detalle de campañas</h2>
-        <span id="tblCount" class="sub"></span>
-      </div>
+      <div class="card-head"><h2>Detalle de campañas</h2><span id="tblCount" class="sub"></span></div>
       <div class="table-wrap">
         <table id="tbl">
           <thead>
@@ -393,139 +186,76 @@
   </div>
 
   <script>
-    const INITIAL_DATA = [{"c": "Zentro  Flat 12-feb -26", "p": "Zentro", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales", "res": 10.0, "cpr": 31.185, "sp": 311.85, "im": 17312, "rc": 356, "fr": 48.63, "cpm": 18.01, "cl": 112}, {"c": "COY/Zentro Fest_04/26_Zentro_Clientes Potenciales_11D", "p": "Zentro", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales", "res": 52.0, "cpr": 6.9823, "sp": 363.08, "im": 31129, "rc": 12937, "fr": 2.41, "cpm": 11.66, "cl": 305}, {"c": "COY/Flavio Galvez_04/26_Zentro_Clientes Potenciales_10D", "p": "Zentro", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "completed", "tr": "Clientes potenciales", "res": 220.0, "cpr": 2.1816, "sp": 479.96, "im": 89635, "rc": 50443, "fr": 1.78, "cpm": 5.35, "cl": 1404}, {"c": "Imagen Carruzel 13-15- MARZ", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "not_delivering", "tr": "Conversaciones con mensajes iniciadas", "res": 20.0, "cpr": 9.704, "sp": 194.08, "im": 11623, "rc": 630, "fr": 18.45, "cpm": 16.7, "cl": 114}, {"c": "Zentro  Flat 12-feb -26", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 22.0, "cpr": 26.5018, "sp": 583.04, "im": 31384, "rc": 7353, "fr": 4.27, "cpm": 18.58, "cl": 356}, {"c": "campaña  zentro fest 13-15-MARZ", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Clientes potenciales en Meta", "res": 59.0, "cpr": 3.0125, "sp": 177.74, "im": 20242, "rc": 8527, "fr": 2.37, "cpm": 8.78, "cl": 370}, {"c": "CAMPAÑA  CON IMAGENES ZENTRO FEST 13-15-MARZ", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Alcance", "res": 94804.0, "cpr": 0.3682, "sp": 34.91, "im": 148472, "rc": 94804, "fr": 1.57, "cpm": 0.24, "cl": 200}, {"c": "Reconocimiento  zentro fest 13-15-MARZ", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Conversaciones con mensajes iniciadas", "res": 10.0, "cpr": 3.815, "sp": 38.15, "im": 6748, "rc": 5077, "fr": 1.33, "cpm": 5.65, "cl": 24}, {"c": "campaña de zentro fest  20-22", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Clientes potenciales", "res": 18.0, "cpr": 6.81, "sp": 122.58, "im": 7584, "rc": 3834, "fr": 1.98, "cpm": 16.16, "cl": 91}, {"c": "Campaña zentro formulario", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 7.0, "cpr": 4.6271, "sp": 32.39, "im": 3924, "rc": 3147, "fr": 1.25, "cpm": 8.25, "cl": 70}, {"c": "Campaña zentro final", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Conversaciones con mensajes iniciadas", "res": 12.0, "cpr": 3.0533, "sp": 36.64, "im": 4962, "rc": 4194, "fr": 1.18, "cpm": 7.38, "cl": 40}, {"c": "Video  inmpulso para zentro  20-22", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Clics en el enlace", "res": 4457.0, "cpr": 0.0142, "sp": 63.31, "im": 68230, "rc": 49869, "fr": 1.37, "cpm": 0.93, "cl": 4457}, {"c": "Auncio Flats - 3dorms - 10 feb 26", "p": "Zentro", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 1.0, "cpr": 17.16, "sp": 17.16, "im": 980, "rc": 687, "fr": 1.43, "cpm": 17.51, "cl": 16}, {"c": "Zentro  Flat 12-feb -26", "p": "Zentro", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 42.0, "cpr": 7.4414, "sp": 312.54, "im": 23895, "rc": 10635, "fr": 2.25, "cpm": 13.08, "cl": 266}, {"c": "Campaña zentro formulario", "p": "Zentro", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 402.0, "cpr": 0.7973, "sp": 320.53, "im": 104284, "rc": 43381, "fr": 2.4, "cpm": 3.07, "cl": 1893}, {"c": "Auncio Flats - 3dorms - 10 feb 26", "p": "Zentro", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 2.0, "cpr": 10.88, "sp": 21.76, "im": 2630, "rc": 2053, "fr": 1.28, "cpm": 8.27, "cl": 34}, {"c": "Campaña zentro formulario", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clientes potenciales", "res": 384.0, "cpr": 0.9173, "sp": 352.25, "im": 90401, "rc": 42310, "fr": 2.14, "cpm": 3.9, "cl": 1477}, {"c": "Trafico web", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "completed", "tr": "Conversaciones con mensajes iniciadas", "res": 49.0, "cpr": 1.1906, "sp": 58.34, "im": 6111, "rc": 3641, "fr": 1.68, "cpm": 9.55, "cl": 93}, {"c": "Zentro Octubre | Retargeting | Formularios", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 67.0, "cpr": 1.2887, "sp": 86.34, "im": 27609, "rc": 21097, "fr": 1.31, "cpm": 3.13, "cl": 327}, {"c": "Nueva campaña de Clientes potenciales", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clientes potenciales", "res": 1.0, "cpr": 32.97, "sp": 32.97, "im": 2380, "rc": 1634, "fr": 1.46, "cpm": 13.85, "cl": 46}, {"c": "Avance de Obra Zentro - 16SET25", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 2533.0, "cpr": 0.03, "sp": 76.02, "im": 100591, "rc": 71423, "fr": 1.41, "cpm": 0.76, "cl": 5640}, {"c": "Enero 2026", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "archived", "tr": "Clientes potenciales", "res": 1.0, "cpr": 36.35, "sp": 36.35, "im": 4189, "rc": 2851, "fr": 1.47, "cpm": 8.68, "cl": 57}, {"c": "enero 26", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clics en el enlace", "res": 14074.0, "cpr": 0.0089, "sp": 125.14, "im": 275250, "rc": 201293, "fr": 1.37, "cpm": 0.45, "cl": 14074}, {"c": "leads Zentro Formulario", "p": "Zentro", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "completed", "tr": "Clientes potenciales", "res": 7.0, "cpr": 5.5686, "sp": 38.98, "im": 10814, "rc": 10351, "fr": 1.04, "cpm": 3.6, "cl": 88}, {"c": "Zentro Octubre | Retargeting | Formularios", "p": "Zentro", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 306.0, "cpr": 2.0858, "sp": 638.27, "im": 126187, "rc": 55540, "fr": 2.27, "cpm": 5.06, "cl": 1635}, {"c": "Avance de Obra Zentro - 16SET25", "p": "Zentro", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 9419.0, "cpr": 0.0604, "sp": 568.65, "im": 578858, "rc": 392829, "fr": 1.47, "cpm": 0.98, "cl": 18333}, {"c": "Zentro Octubre | Retargeting | Formularios", "p": "Zentro", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 245.0, "cpr": 1.903, "sp": 466.24, "im": 87971, "rc": 39260, "fr": 2.24, "cpm": 5.3, "cl": 1203}, {"c": "Provincia - Formularios - Zentro", "p": "Zentro", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 87.0, "cpr": 4.8317, "sp": 420.36, "im": 42361, "rc": 20016, "fr": 2.12, "cpm": 9.92, "cl": 500}, {"c": "Avance de Obra Zentro - 16SET25", "p": "Zentro", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "inactive", "tr": "Visitas a la página de destino", "res": 5087.0, "cpr": 0.0813, "sp": 413.4, "im": 470880, "rc": 329233, "fr": 1.43, "cpm": 0.88, "cl": 9101}, {"c": "Zentro Octubre | Retargeting | Formularios", "p": "Zentro", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 140.0, "cpr": 3.9701, "sp": 555.82, "im": 63709, "rc": 20272, "fr": 3.14, "cpm": 8.72, "cl": 862}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 11.8433, "sp": 35.53, "im": 1787, "rc": 1586, "fr": 1.13, "cpm": 19.88, "cl": 16}, {"c": "Provincia - Formularios - Zentro", "p": "Zentro", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 36.0, "cpr": 4.6039, "sp": 165.74, "im": 16180, "rc": 6634, "fr": 2.44, "cpm": 10.24, "cl": 143}, {"c": "Avance de Obra Zentro - 16SET25", "p": "Zentro", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 10367.0, "cpr": 0.0524, "sp": 542.91, "im": 524263, "rc": 258200, "fr": 2.03, "cpm": 1.04, "cl": 18969}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 148.0, "cpr": 4.0036, "sp": 592.54, "im": 89541, "rc": 48013, "fr": 1.86, "cpm": 6.62, "cl": 880}, {"c": "ZENTRO JULIO25 - Video 1min Campaña", "p": "Zentro", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 76.0, "cpr": 6.7667, "sp": 514.27, "im": 21938, "rc": 11169, "fr": 1.96, "cpm": 23.44, "cl": 339}, {"c": "Avance de Obra Zentro - 16SET25", "p": "Zentro", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Visitas a la página de destino", "res": 2651.0, "cpr": 0.0729, "sp": 193.18, "im": 214490, "rc": 138424, "fr": 1.55, "cpm": 0.9, "cl": 8624}, {"c": "ZENTRO JULIO25 - Video 1min Campaña", "p": "Zentro", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 139.0, "cpr": 4.6837, "sp": 651.03, "im": 31433, "rc": 19658, "fr": 1.6, "cpm": 20.71, "cl": 456}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 178.0, "cpr": 3.6439, "sp": 648.62, "im": 171908, "rc": 95359, "fr": 1.8, "cpm": 3.77, "cl": 1321}, {"c": "ZENTRO JULIO25 - Video 1min Campaña", "p": "Zentro", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 82.0, "cpr": 5.2861, "sp": 433.46, "im": 21047, "rc": 11218, "fr": 1.88, "cpm": 20.59, "cl": 248}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 124.0, "cpr": 4.4321, "sp": 549.58, "im": 87117, "rc": 45234, "fr": 1.93, "cpm": 6.31, "cl": 768}, {"c": "ZENTRO ABRIL25 Campaña", "p": "Zentro", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 8.48, "sp": 16.96, "im": 1962, "rc": 1922, "fr": 1.02, "cpm": 8.64, "cl": 9}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-06", "m": "2025-06-01 - 2025-06-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 117.0, "cpr": 4.1197, "sp": 482.01, "im": 41606, "rc": 18114, "fr": 2.3, "cpm": 11.59, "cl": 538}, {"c": "ZENTRO ABRIL25 Campaña", "p": "Zentro", "ym": "2025-06", "m": "2025-06-01 - 2025-06-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 67.0, "cpr": 7.8184, "sp": 523.83, "im": 44173, "rc": 22277, "fr": 1.98, "cpm": 11.86, "cl": 364}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-05", "m": "2025-05-01 - 2025-05-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 280.0, "cpr": 2.3712, "sp": 663.93, "im": 78820, "rc": 26949, "fr": 2.92, "cpm": 8.42, "cl": 1028}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2025-05", "m": "2025-05-01 - 2025-05-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 2.34, "sp": 7.02, "im": 965, "rc": 898, "fr": 1.07, "cpm": 7.27, "cl": 15}, {"c": "ZENTRO ABRIL25 Campaña", "p": "Zentro", "ym": "2025-05", "m": "2025-05-01 - 2025-05-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 304.0, "cpr": 2.1814, "sp": 663.14, "im": 93476, "rc": 36681, "fr": 2.55, "cpm": 7.09, "cl": 1117}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-04", "m": "2025-04-01 - 2025-04-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 189.0, "cpr": 2.4996, "sp": 472.43, "im": 52551, "rc": 17773, "fr": 2.96, "cpm": 8.99, "cl": 630}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2025-04", "m": "2025-04-01 - 2025-04-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 156.0, "cpr": 3.6567, "sp": 570.45, "im": 110389, "rc": 43028, "fr": 2.57, "cpm": 5.17, "cl": 1282}, {"c": "ZENTRO ABRIL25 Campaña", "p": "Zentro", "ym": "2025-04", "m": "2025-04-01 - 2025-04-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 226.0, "cpr": 2.0376, "sp": 460.5, "im": 99032, "rc": 40859, "fr": 2.42, "cpm": 4.65, "cl": 955}, {"c": "ZENTRO - DICIEMBRE", "p": "Zentro", "ym": "2025-03", "m": "2025-03-01 - 2025-03-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 1.59, "sp": 6.36, "im": 1243, "rc": 783, "fr": 1.59, "cpm": 5.12, "cl": 15}, {"c": "ZENTRO - PROMO 50% INICIAL", "p": "Zentro", "ym": "2025-03", "m": "2025-03-01 - 2025-03-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 45.0, "cpr": 8.0751, "sp": 363.38, "im": 33446, "rc": 21022, "fr": 1.59, "cpm": 10.86, "cl": 210}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-03", "m": "2025-03-01 - 2025-03-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 257.0, "cpr": 2.4193, "sp": 621.76, "im": 50253, "rc": 17550, "fr": 2.86, "cpm": 12.37, "cl": 720}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2025-03", "m": "2025-03-01 - 2025-03-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 106.0, "cpr": 3.5181, "sp": 372.92, "im": 82768, "rc": 33733, "fr": 2.45, "cpm": 4.51, "cl": 945}, {"c": "ZENTRO - DICIEMBRE", "p": "Zentro", "ym": "2025-02", "m": "2025-02-01 - 2025-02-28", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 17.0, "cpr": 1.6335, "sp": 27.77, "im": 4635, "rc": 2316, "fr": 2.0, "cpm": 5.99, "cl": 59}, {"c": "ZENTRO - PROMO 50% INICIAL", "p": "Zentro", "ym": "2025-02", "m": "2025-02-01 - 2025-02-28", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 43.0, "cpr": 10.3723, "sp": 446.01, "im": 24085, "rc": 12529, "fr": 1.92, "cpm": 18.52, "cl": 146}, {"c": "ZENTRO febrero 11-02-2025", "p": "Zentro", "ym": "2025-02", "m": "2025-02-01 - 2025-02-28", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 123.0, "cpr": 2.4731, "sp": 304.19, "im": 23201, "rc": 9500, "fr": 2.44, "cpm": 13.11, "cl": 362}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2025-02", "m": "2025-02-01 - 2025-02-28", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 120.0, "cpr": 2.7817, "sp": 333.8, "im": 66099, "rc": 25376, "fr": 2.6, "cpm": 5.05, "cl": 893}, {"c": "ZENTRO - DICIEMBRE", "p": "Zentro", "ym": "2025-01", "m": "2025-01-01 - 2025-01-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 656.0, "cpr": 1.2458, "sp": 817.22, "im": 154327, "rc": 56334, "fr": 2.74, "cpm": 5.3, "cl": 2129}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2025-01", "m": "2025-01-01 - 2025-01-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 133.0, "cpr": 3.1079, "sp": 413.35, "im": 92817, "rc": 43434, "fr": 2.14, "cpm": 4.45, "cl": 997}, {"c": "Zentro Octubre 02/10/2024 Campaña", "p": "Zentro", "ym": "2024-12", "m": "2024-12-01 - 2024-12-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 241.0, "cpr": 3.2921, "sp": 793.4, "im": 80745, "rc": 39169, "fr": 2.06, "cpm": 9.83, "cl": 785}, {"c": "ZENTRO - DICIEMBRE", "p": "Zentro", "ym": "2024-12", "m": "2024-12-01 - 2024-12-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 118.0, "cpr": 1.9153, "sp": 226.0, "im": 46129, "rc": 23918, "fr": 1.93, "cpm": 4.9, "cl": 444}, {"c": "FLEXI I DICIEMBRE 12-12", "p": "Zentro", "ym": "2024-12", "m": "2024-12-01 - 2024-12-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 71.0, "cpr": 4.1906, "sp": 297.53, "im": 55639, "rc": 24476, "fr": 2.27, "cpm": 5.35, "cl": 535}, {"c": "Zentro Octubre 02/10/2024 Campaña", "p": "Zentro", "ym": "2024-11", "m": "2024-11-01 - 2024-11-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 559.0, "cpr": 2.224, "sp": 1243.24, "im": 188467, "rc": 64484, "fr": 2.92, "cpm": 6.6, "cl": 1917}, {"c": "FLEXI I 12/11/2024 Campaña  Campaña", "p": "Zentro", "ym": "2024-11", "m": "2024-11-01 - 2024-11-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 46.0, "cpr": 5.1991, "sp": 239.16, "im": 28410, "rc": 11733, "fr": 2.42, "cpm": 8.42, "cl": 356}, {"c": "Zentro Octubre 02/10/2024 Campaña", "p": "Zentro", "ym": "2024-10", "m": "2024-10-01 - 2024-10-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 549.0, "cpr": 1.4901, "sp": 818.09, "im": 199011, "rc": 58919, "fr": 3.38, "cpm": 4.11, "cl": 1841}, {"c": "FB/IG Conversión - Central Inmobiliaria - ZENTRO - AO", "p": "Zentro", "ym": "2024-09", "m": "2024-09-01 - 2024-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 127.0, "cpr": 4.592, "sp": 583.18, "im": 95121, "rc": 54436, "fr": 1.75, "cpm": 6.13, "cl": 536}, {"c": "ZENTRO sept 13-30", "p": "Zentro", "ym": "2024-09", "m": "2024-09-01 - 2024-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 17.0, "cpr": 7.2735, "sp": 123.65, "im": 10501, "rc": 8019, "fr": 1.31, "cpm": 11.78, "cl": 62}, {"c": "Prueba: ZENTRO sept 13-30", "p": "Zentro", "ym": "2024-09", "m": "2024-09-01 - 2024-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 53.0, "cpr": 5.5315, "sp": 293.17, "im": 27245, "rc": 16872, "fr": 1.61, "cpm": 10.76, "cl": 164}, {"c": "FB/IG Conversión - Central Inmobiliaria - ZENTRO - AO", "p": "Zentro", "ym": "2024-08", "m": "2024-08-01 - 2024-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 446.0, "cpr": 3.3632, "sp": 1500.0, "im": 453141, "rc": 157472, "fr": 2.88, "cpm": 3.31, "cl": 1566}, {"c": "FB/IG Conversión - Central Inmobiliaria - ZENTRO - AO", "p": "Zentro", "ym": "2024-07", "m": "2024-07-01 - 2024-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 361.0, "cpr": 4.1555, "sp": 1500.12, "im": 358616, "rc": 166404, "fr": 2.16, "cpm": 4.18, "cl": 1466}, {"c": "FB/IG Conversión - Central Inmobiliaria - ZENTRO - AO", "p": "Zentro", "ym": "2024-06", "m": "2024-06-01 - 2024-06-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 360.0, "cpr": 4.1067, "sp": 1478.4, "im": 172893, "rc": 103581, "fr": 1.67, "cpm": 8.55, "cl": 1328}, {"c": "FB/IG Conversión - Central Inmobiliaria - ZENTRO - AO", "p": "Zentro", "ym": "2024-05", "m": "2024-05-01 - 2024-05-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 48.0, "cpr": 4.7796, "sp": 229.42, "im": 15086, "rc": 10137, "fr": 1.49, "cpm": 15.21, "cl": 144}, {"c": "campaña de etapa construcc. 2503", "p": "Jardines de Montereal", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales", "res": 126.0, "cpr": 4.086, "sp": 514.83, "im": 35889, "rc": 16073, "fr": 2.23, "cpm": 14.35, "cl": 544}, {"c": "JDMR - FEB 12- VIDEO - REMARKETING", "p": "Jardines de Montereal", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales", "res": 110.0, "cpr": 5.8217, "sp": 640.39, "im": 30531, "rc": 11749, "fr": 2.6, "cpm": 20.98, "cl": 534}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales", "res": 249.0, "cpr": 2.5987, "sp": 647.07, "im": 144769, "rc": 82131, "fr": 1.76, "cpm": 4.47, "cl": 2485}, {"c": "campaña de etapa construcc. 2503", "p": "Jardines de Montereal", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 37.0, "cpr": 2.2624, "sp": 83.71, "im": 6248, "rc": 3872, "fr": 1.61, "cpm": 13.4, "cl": 117}, {"c": "JDMR - FEB 12- VIDEO - REMARKETING", "p": "Jardines de Montereal", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 16.0, "cpr": 6.5587, "sp": 104.94, "im": 7429, "rc": 5254, "fr": 1.41, "cpm": 14.13, "cl": 101}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 353.0, "cpr": 2.015, "sp": 711.31, "im": 107533, "rc": 53531, "fr": 2.01, "cpm": 6.61, "cl": 2014}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 297.0, "cpr": 2.3468, "sp": 697.0, "im": 165429, "rc": 91406, "fr": 1.81, "cpm": 4.21, "cl": 2841}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clientes potenciales", "res": 281.0, "cpr": 1.6625, "sp": 467.15, "im": 94888, "rc": 52124, "fr": 1.82, "cpm": 4.92, "cl": 1415}, {"c": "JDMR - SET 15 - Fachada - A WEB", "p": "Jardines de Montereal", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 7034.0, "cpr": 0.065, "sp": 456.88, "im": 540021, "rc": 167451, "fr": 3.22, "cpm": 0.85, "cl": 11008}, {"c": "Campaña promocional por navidad 2025", "p": "Jardines de Montereal", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "inactive", "tr": "Clics en el enlace", "res": 3445.0, "cpr": 0.0238, "sp": 81.89, "im": 126175, "rc": 98225, "fr": 1.28, "cpm": 0.65, "cl": 3445}, {"c": "Campaña promocional por navidad 2025", "p": "Jardines de Montereal", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "inactive", "tr": "Clics en el enlace", "res": 1743.0, "cpr": 0.0293, "sp": 51.1, "im": 83102, "rc": 61079, "fr": 1.36, "cpm": 0.61, "cl": 1743}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "inactive", "tr": "Clientes potenciales", "res": 285.0, "cpr": 1.9395, "sp": 552.77, "im": 69422, "rc": 30505, "fr": 2.28, "cpm": 7.96, "cl": 854}, {"c": "JDMR - SET 15 - Fachada - A WEB", "p": "Jardines de Montereal", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 6276.0, "cpr": 0.0889, "sp": 557.8, "im": 519855, "rc": 145779, "fr": 3.57, "cpm": 1.07, "cl": 10302}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "inactive", "tr": "Clientes potenciales", "res": 485.0, "cpr": 1.4548, "sp": 705.56, "im": 86852, "rc": 39067, "fr": 2.22, "cpm": 8.12, "cl": 1190}, {"c": "JDMR - SET 15 - Fachada - A WEB", "p": "Jardines de Montereal", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "inactive", "tr": "Visitas a la página de destino", "res": 6455.0, "cpr": 0.084, "sp": 542.5, "im": 426883, "rc": 123396, "fr": 3.46, "cpm": 1.27, "cl": 10945}, {"c": "Retargeting - Leads - JDMR", "p": "Jardines de Montereal", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Clientes potenciales", "res": 232.0, "cpr": 2.0178, "sp": 468.12, "im": 58304, "rc": 25528, "fr": 2.28, "cpm": 8.03, "cl": 888}, {"c": "JDMR - SET 15 - Fachada - A WEB", "p": "Jardines de Montereal", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Visitas a la página de destino", "res": 7740.0, "cpr": 0.0788, "sp": 609.9, "im": 487970, "rc": 152366, "fr": 3.2, "cpm": 1.25, "cl": 14717}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 10.0, "cpr": 2.069, "sp": 20.69, "im": 1709, "rc": 1307, "fr": 1.31, "cpm": 12.11, "cl": 26}, {"c": "JDMR - Julio25 - 360 - Dúplex ascensor directo - nuevo form  Campaña - Copia Campaña", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 42.0, "cpr": 4.7117, "sp": 197.89, "im": 16412, "rc": 7915, "fr": 2.07, "cpm": 12.06, "cl": 183}, {"c": "JDMR - SET 15 - VIDEO 59s - A WEB", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clics en el enlace", "res": 1486.0, "cpr": 0.0235, "sp": 34.9, "im": 27663, "rc": 22818, "fr": 1.21, "cpm": 1.26, "cl": 1486}, {"c": "JDMR - SET 15 - Fachada - A WEB", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Visitas a la página de destino", "res": 347.0, "cpr": 0.1385, "sp": 48.05, "im": 45301, "rc": 34942, "fr": 1.3, "cpm": 1.06, "cl": 1260}, {"c": "JDMR - Julio25 - enlace a web - Dúplex ascensor directo - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 43.0, "cpr": 4.5795, "sp": 196.92, "im": 15666, "rc": 7637, "fr": 2.05, "cpm": 12.57, "cl": 209}, {"c": "JDMR - Julio25 Campaña - video - 360 - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 44.0, "cpr": 3.6082, "sp": 158.76, "im": 13870, "rc": 9665, "fr": 1.44, "cpm": 11.45, "cl": 192}, {"c": "JDMR - Julio25 - 360 - accesibilidad - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 42.0, "cpr": 5.0343, "sp": 211.44, "im": 17890, "rc": 10811, "fr": 1.65, "cpm": 11.82, "cl": 205}, {"c": "JDMR - Julio25 - enlace a web - accesibilidad - nuevo form", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 26.0, "cpr": 8.1465, "sp": 211.81, "im": 23369, "rc": 14309, "fr": 1.63, "cpm": 9.06, "cl": 229}, {"c": "JDMR - Julio25 Campaña - video - web - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 49.0, "cpr": 3.2165, "sp": 157.61, "im": 13569, "rc": 9410, "fr": 1.44, "cpm": 11.62, "cl": 210}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 96.0, "cpr": 2.9648, "sp": 284.62, "im": 72737, "rc": 40539, "fr": 1.79, "cpm": 3.91, "cl": 502}, {"c": "JDMR - Julio25 - enlace a web - accesibilidad - nuevo form", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 35.0, "cpr": 5.7334, "sp": 200.67, "im": 27350, "rc": 21865, "fr": 1.25, "cpm": 7.34, "cl": 232}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 55.0, "cpr": 3.6038, "sp": 198.21, "im": 55883, "rc": 34101, "fr": 1.64, "cpm": 3.55, "cl": 317}, {"c": "JDMR - Julio25 Campaña - video - web - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 43.0, "cpr": 3.477, "sp": 149.51, "im": 16687, "rc": 12686, "fr": 1.32, "cpm": 8.96, "cl": 201}, {"c": "JDMR - Julio25 - 360 - accesibilidad - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 42.0, "cpr": 4.7657, "sp": 200.16, "im": 25977, "rc": 19429, "fr": 1.34, "cpm": 7.71, "cl": 236}, {"c": "JDMR - Julio25 Campaña - video - 360 - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 44.0, "cpr": 3.4475, "sp": 151.69, "im": 17654, "rc": 13218, "fr": 1.34, "cpm": 8.59, "cl": 222}, {"c": "JDMR - Julio25 - enlace a web - Dúplex ascensor directo - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 34.0, "cpr": 5.8553, "sp": 199.08, "im": 22058, "rc": 14070, "fr": 1.57, "cpm": 9.03, "cl": 205}, {"c": "JDMR - Julio25 - 360 - Dúplex ascensor directo - nuevo form  Campaña - Copia Campaña", "p": "Jardines de Montereal", "ym": "2025-08", "m": "2025-08-01 - 2025-08-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 40.0, "cpr": 5.017, "sp": 200.68, "im": 21669, "rc": 13074, "fr": 1.66, "cpm": 9.26, "cl": 235}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 64.0, "cpr": 3.2859, "sp": 210.3, "im": 38494, "rc": 21428, "fr": 1.8, "cpm": 5.46, "cl": 299}, {"c": "JDMR - Julio25 - 360 - Dúplex ascensor directo - nuevo form  Campaña - Copia Campaña", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 29.0, "cpr": 4.7841, "sp": 138.74, "im": 11861, "rc": 5925, "fr": 2.0, "cpm": 11.7, "cl": 161}, {"c": "JDMR - Julio25 - enlace a web - Dúplex ascensor directo - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 34.0, "cpr": 4.0715, "sp": 138.43, "im": 9571, "rc": 4880, "fr": 1.96, "cpm": 14.46, "cl": 130}, {"c": "JDMR - Julio25 Campaña - video - 360 - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 40.0, "cpr": 2.6677, "sp": 106.71, "im": 11339, "rc": 8527, "fr": 1.33, "cpm": 9.41, "cl": 144}, {"c": "JDMR - Julio25 - 360 - accesibilidad - nuevo form  Campaña", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 35.0, "cpr": 4.0911, "sp": 143.19, "im": 14758, "rc": 8615, "fr": 1.71, "cpm": 9.7, "cl": 161}, {"c": "JDMR - Julio25 - enlace a web - accesibilidad - nuevo form", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 47.0, "cpr": 3.087, "sp": 145.09, "im": 22345, "rc": 13751, "fr": 1.62, "cpm": 6.49, "cl": 222}, {"c": "JDMR - Julio25 Campaña - video - web - nuevo form Campaña", "p": "Jardines de Montereal", "ym": "2025-07", "m": "2025-07-01 - 2025-07-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 41.0, "cpr": 2.8978, "sp": 118.81, "im": 12344, "rc": 8865, "fr": 1.39, "cpm": 9.62, "cl": 151}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-06", "m": "2025-06-01 - 2025-06-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 257.0, "cpr": 2.3501, "sp": 603.98, "im": 102078, "rc": 32158, "fr": 3.17, "cpm": 5.92, "cl": 1035}, {"c": "JDMR - Mayo25", "p": "Jardines de Montereal", "ym": "2025-05", "m": "2025-05-01 - 2025-05-31", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 139.0, "cpr": 1.3367, "sp": 185.8, "im": 31826, "rc": 12869, "fr": 2.47, "cpm": 5.84, "cl": 350}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 32.0, "cpr": 9.375, "sp": 300.0, "im": 33261, "rc": 16486, "fr": 2.02, "cpm": 9.02, "cl": 643}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 45.0, "cpr": 8.8889, "sp": 400.0, "im": 38910, "rc": 15839, "fr": 2.46, "cpm": 10.28, "cl": 840}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 46.0, "cpr": 7.4122, "sp": 340.96, "im": 35197, "rc": 14678, "fr": 2.4, "cpm": 9.69, "cl": 585}, {"c": "PLAYA BLANCA ADS JULIO25 - Financiamiento directo - Credito BCP", "p": "Playa Blanca", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 119.0, "cpr": 0.5426, "sp": 64.57, "im": 29303, "rc": 19144, "fr": 1.53, "cpm": 2.2, "cl": 392}, {"c": "Campaña leads 28/01/2026", "p": "Playa Blanca", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 18.0, "cpr": 2.2256, "sp": 40.06, "im": 4807, "rc": 3469, "fr": 1.39, "cpm": 8.33, "cl": 117}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 8.6033, "sp": 25.81, "im": 2912, "rc": 2014, "fr": 1.45, "cpm": 8.86, "cl": 51}, {"c": "PLAYA BLANCA ADS JULIO25 - Financiamiento directo - Credito BCP", "p": "Playa Blanca", "ym": "2025-12", "m": "2025-12-01 - 2025-12-31", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 392.0, "cpr": 0.9726, "sp": 381.25, "im": 98758, "rc": 50826, "fr": 1.94, "cpm": 3.86, "cl": 1357}, {"c": "PLAYA BLANCA ADS JULIO25 - Financiamiento directo - Credito BCP", "p": "Playa Blanca", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 230.0, "cpr": 1.087, "sp": 250.0, "im": 61328, "rc": 40126, "fr": 1.53, "cpm": 4.08, "cl": 847}, {"c": "PLAYA BLANCA ADS JULIO25 - Financiamiento directo - Credito BCP", "p": "Playa Blanca", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 190.0, "cpr": 1.3158, "sp": 250.0, "im": 69376, "rc": 41753, "fr": 1.66, "cpm": 3.6, "cl": 815}, {"c": "PLAYA BLANCA ADS JULIO25 - Financiamiento directo - Credito BCP", "p": "Playa Blanca", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 147.0, "cpr": 1.6682, "sp": 245.23, "im": 60468, "rc": 33425, "fr": 1.81, "cpm": 4.06, "cl": 573}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "active", "tr": "Clientes potenciales", "res": 28.0, "cpr": 10.7143, "sp": 300.0, "im": 36610, "rc": 19787, "fr": 1.85, "cpm": 8.19, "cl": 301}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "active", "tr": "Clientes potenciales", "res": 34.0, "cpr": 12.3806, "sp": 420.94, "im": 47044, "rc": 20571, "fr": 2.29, "cpm": 8.95, "cl": 437}, {"c": "Inversión Kai", "p": "Kai", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "Clientes potenciales", "res": 1.0, "cpr": 12.32, "sp": 12.32, "im": 1844, "rc": 1141, "fr": 1.62, "cpm": 6.68, "cl": 26}, {"c": "Inversión Kai", "p": "Kai", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "Conversaciones con mensajes iniciadas", "res": 8.0, "cpr": 4.3563, "sp": 34.85, "im": 13649, "rc": 8121, "fr": 1.68, "cpm": 2.55, "cl": 124}, {"c": "Evento Kai 282903", "p": "Kai", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "completed", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 31.89, "im": 8788, "rc": 4840, "fr": 1.82, "cpm": 3.63, "cl": 86}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "active", "tr": "Clientes potenciales", "res": 101.0, "cpr": 5.1155, "sp": 516.67, "im": 77274, "rc": 35484, "fr": 2.18, "cpm": 6.69, "cl": 920}, {"c": "Inversión Kai", "p": "Kai", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 9.0, "cpr": 6.6389, "sp": 59.75, "im": 7076, "rc": 3525, "fr": 2.01, "cpm": 8.44, "cl": 120}, {"c": "Campaña confirmación de evento KAI", "p": "Kai", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "Clientes potenciales", "res": 2.0, "cpr": 13.435, "sp": 26.87, "im": 2642, "rc": 1992, "fr": 1.33, "cpm": 10.17, "cl": 36}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "active", "tr": "Clientes potenciales", "res": 127.0, "cpr": 2.3622, "sp": 300.0, "im": 51447, "rc": 20282, "fr": 2.54, "cpm": 5.83, "cl": 763}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2025-11", "m": "2025-11-01 - 2025-11-30", "st": "active", "tr": "Clientes potenciales", "res": 73.0, "cpr": 3.4247, "sp": 250.0, "im": 40710, "rc": 19038, "fr": 2.14, "cpm": 6.14, "cl": 608}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2025-10", "m": "2025-10-01 - 2025-10-31", "st": "active", "tr": "Clientes potenciales", "res": 164.0, "cpr": 1.5247, "sp": 250.05, "im": 63400, "rc": 26792, "fr": 2.37, "cpm": 3.94, "cl": 859}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2025-09", "m": "2025-09-01 - 2025-09-30", "st": "active", "tr": "Clientes potenciales", "res": 88.0, "cpr": 1.8594, "sp": 163.63, "im": 34838, "rc": 21860, "fr": 1.59, "cpm": 4.7, "cl": 511}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 102.0, "cpr": 5.1614, "sp": 526.46, "im": 28275, "rc": 10189, "fr": 2.78, "cpm": 18.62, "cl": 542}, {"c": "Rosenblat 18 de feb-2026", "p": "Rosenblat", "ym": "2026-04", "m": "2026-04-01 - 2026-04-30", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 55.36, "sp": 55.36, "im": 279, "rc": 80, "fr": 3.49, "cpm": 198.42, "cl": 4}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 133.0, "cpr": 4.6731, "sp": 621.52, "im": 42441, "rc": 14526, "fr": 2.92, "cpm": 14.64, "cl": 683}, {"c": "Rosenblat 18 de feb-2026", "p": "Rosenblat", "ym": "2026-03", "m": "2026-03-01 - 2026-03-31", "st": "inactive", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.21, "im": 8, "rc": 8, "fr": 1.0, "cpm": 26.25, "cl": 0}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 44.0, "cpr": 3.6134, "sp": 158.99, "im": 11796, "rc": 5296, "fr": 2.23, "cpm": 13.48, "cl": 193}, {"c": "Rosenblat 18 de feb-2026", "p": "Rosenblat", "ym": "2026-02", "m": "2026-02-01 - 2026-02-28", "st": "inactive", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 2.17, "im": 19, "rc": 11, "fr": 1.73, "cpm": 114.21, "cl": 0}, {"c": "Trafico A whatsap Rosenblat", "p": "Rosenblat", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "archived", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 407.53, "im": 76086, "rc": 41905, "fr": 1.82, "cpm": 5.36, "cl": 665}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-01", "m": "2026-01-01 - 2026-01-31", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 20.0, "cpr": 5.2975, "sp": 105.95, "im": 7748, "rc": 3929, "fr": 1.97, "cpm": 13.67, "cl": 106}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-05", "m": "2026-05-01 - 2026-05-12", "st": "active", "tr": "Clientes potenciales", "res": 105.0, "cpr": 3.7793, "sp": 396.83, "im": 77657, "rc": 43773, "fr": 1.77, "cpm": 5.11, "cl": 695}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-05", "m": "2026-05-01 - 2026-05-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 16.0, "cpr": 17.1881, "sp": 275.01, "im": 18229, "rc": 9226, "fr": 1.98, "cpm": 15.09, "cl": 301}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-05", "m": "2026-05-01 - 2026-05-12", "st": "active", "tr": "Clientes potenciales", "res": 11.0, "cpr": 25.4255, "sp": 279.68, "im": 27261, "rc": 12228, "fr": 2.23, "cpm": 10.26, "cl": 305}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-05", "m": "2026-05-01 - 2026-05-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 37.0, "cpr": 6.6003, "sp": 244.21, "im": 9486, "rc": 4622, "fr": 2.05, "cpm": 25.74, "cl": 238}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-05", "m": "2026-05-13 - 2026-05-17", "st": "active", "tr": "Clientes potenciales", "res": 40.0, "cpr": 5.178, "sp": 207.12, "im": 38749, "rc": 29438, "fr": 1.32, "cpm": 5.35, "cl": 343}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-05", "m": "2026-05-13 - 2026-05-17", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 0.01, "cpr": 24.97, "sp": 24.97, "im": 1580, "rc": 1205, "fr": 1.31, "cpm": 15.8, "cl": 37}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-05", "m": "2026-05-13 - 2026-05-17", "st": "not_delivering", "tr": "Clientes potenciales", "res": 1.0, "cpr": 20.31, "sp": 20.31, "im": 1425, "rc": 1010, "fr": 1.41, "cpm": 14.25, "cl": 16}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-05", "m": "2026-05-13 - 2026-05-17", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 19.0, "cpr": 5.1095, "sp": 97.08, "im": 3356, "rc": 1993, "fr": 1.68, "cpm": 28.93, "cl": 83}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-05", "m": "2026-05-18 - 2026-05-24", "st": "active", "tr": "Clientes potenciales", "res": 104.0, "cpr": 4.4777, "sp": 465.68, "im": 75417, "rc": 47217, "fr": 1.6, "cpm": 6.17, "cl": 767}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-05", "m": "2026-05-18 - 2026-05-24", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 20.0, "cpr": 7.107, "sp": 142.14, "im": 4390, "rc": 2375, "fr": 1.85, "cpm": 32.38, "cl": 112}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-05", "m": "2026-05-25 - 2026-05-31", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 19.0, "cpr": 7.1968, "sp": 136.74, "im": 2264, "rc": 1253, "fr": 1.81, "cpm": 60.4, "cl": 75}, {"c": "AON/Permanente_05/26_Rosenblat_Clientes Potenciales_6D", "p": "Rosenblat", "ym": "2026-05", "m": "2026-05-25 - 2026-05-31", "st": "recently_completed", "tr": "Clientes potenciales", "res": 18.0, "cpr": 15.2622, "sp": 274.72, "im": 18131, "rc": 8296, "fr": 2.19, "cpm": 15.15, "cl": 256}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-05", "m": "2026-05-25 - 2026-05-31", "st": "active", "tr": "Clientes potenciales", "res": 98.0, "cpr": 4.3818, "sp": 429.42, "im": 67869, "rc": 46633, "fr": 1.46, "cpm": 6.33, "cl": 782}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-06", "m": "2026-06-01 - 2026-06-07", "st": "active", "tr": "Clientes potenciales", "res": 80.0, "cpr": 5.1711, "sp": 413.69, "im": 77997, "rc": 58810, "fr": 1.33, "cpm": 5.3, "cl": 782}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-06", "m": "2026-06-01 - 2026-06-07", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 0.0, "cpr": 165.45, "sp": 165.45, "im": 57562, "rc": 40697, "fr": 1.41, "cpm": 2.87, "cl": 361}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-06", "m": "2026-06-01 - 2026-06-07", "st": "active", "tr": "Clientes potenciales", "res": 6.0, "cpr": 27.66, "sp": 165.96, "im": 15269, "rc": 8330, "fr": 1.83, "cpm": 10.87, "cl": 125}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-01 - 2026-06-07", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 15.0, "cpr": 9.3693, "sp": 140.54, "im": 3567, "rc": 2091, "fr": 1.71, "cpm": 39.4, "cl": 85}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-06", "m": "2026-06-08 - 2026-06-14", "st": "inactive", "tr": "Clientes potenciales", "res": 63.0, "cpr": 5.7779, "sp": 364.01, "im": 62658, "rc": 43633, "fr": 1.44, "cpm": 5.81, "cl": 612}, {"c": "AON/Permanente_05/26_Zentro_Clientes Potenciales_31D", "p": "Zentro", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "inactive", "tr": "Clientes potenciales", "res": 26.0, "cpr": 6.8635, "sp": 178.45, "im": 20104, "rc": 14355, "fr": 1.4, "cpm": 8.88, "cl": 214}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 30.0, "cpr": 4.054, "sp": 121.62, "im": 10618, "rc": 6668, "fr": 1.59, "cpm": 11.45, "cl": 162}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 2.4673, "sp": 27.14, "im": 3541, "rc": 1961, "fr": 1.81, "cpm": 7.66, "cl": 37}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 7.4943, "sp": 52.46, "im": 3799, "rc": 2234, "fr": 1.7, "cpm": 13.81, "cl": 37}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 48.0, "cpr": 2.8685, "sp": 137.69, "im": 11451, "rc": 4360, "fr": 2.63, "cpm": 12.02, "cl": 220}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-06", "m": "2026-06-08 - 2026-06-14", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 134.11, "sp": 134.11, "im": 34668, "rc": 23844, "fr": 1.45, "cpm": 3.87, "cl": 204}, {"c": "Playa blanca  30-31 - ene", "p": "Playa Blanca", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 0.0, "cpr": 0.44, "sp": 0.44, "im": 248, "rc": 218, "fr": 1.14, "cpm": 1.77, "cl": 2}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-06", "m": "2026-06-08 - 2026-06-14", "st": "inactive", "tr": "Clientes potenciales", "res": 7.0, "cpr": 19.1329, "sp": 133.93, "im": 10049, "rc": 5370, "fr": 1.87, "cpm": 13.33, "cl": 112}, {"c": "KAI SB | Pieza | Formulario", "p": "Kai", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "inactive", "tr": "", "res": 0.0, "cpr": 0.0, "sp": 0.11, "im": 14, "rc": 14, "fr": 1.0, "cpm": 7.86, "cl": 0}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-08 - 2026-06-14", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 24.0, "cpr": 5.9892, "sp": 143.74, "im": 2595, "rc": 1476, "fr": 1.76, "cpm": 55.39, "cl": 81}, {"c": "Campaña Campaña de clientes potenciales 26/1/2026", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "inactive", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 7.2327, "sp": 79.56, "im": 1487, "rc": 939, "fr": 1.58, "cpm": 53.5, "cl": 60}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 32.0, "cpr": 7.6341, "sp": 244.29, "im": 8262, "rc": 3904, "fr": 2.12, "cpm": 29.57, "cl": 153}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-15 - 2026-06-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 9.01, "sp": 54.06, "im": 2418, "rc": 1424, "fr": 1.7, "cpm": 22.36, "cl": 36}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 57.0, "cpr": 8.8563, "sp": 504.81, "im": 18041, "rc": 10187, "fr": 1.77, "cpm": 27.98, "cl": 301}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 12.0, "cpr": 9.2433, "sp": 110.92, "im": 3776, "rc": 1959, "fr": 1.93, "cpm": 29.38, "cl": 56}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 37.0, "cpr": 6.1062, "sp": 225.93, "im": 7451, "rc": 4219, "fr": 1.77, "cpm": 30.32, "cl": 134}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 7.482, "sp": 37.41, "im": 1239, "rc": 896, "fr": 1.38, "cpm": 30.19, "cl": 16}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 23.0, "cpr": 6.3713, "sp": 146.54, "im": 7485, "rc": 5912, "fr": 1.27, "cpm": 19.58, "cl": 115}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 31.5, "sp": 31.5, "im": 1086, "rc": 762, "fr": 1.43, "cpm": 29.01, "cl": 14}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 44.0, "cpr": 6.7332, "sp": 296.26, "im": 11932, "rc": 7281, "fr": 1.64, "cpm": 24.83, "cl": 200}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 21.95, "sp": 43.9, "im": 2018, "rc": 1205, "fr": 1.67, "cpm": 21.75, "cl": 27}, {"c": "[ND] FB/IG Lead Ads - AON - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 44.0, "cpr": 6.5293, "sp": 287.29, "im": 14340, "rc": 11110, "fr": 1.29, "cpm": 20.03, "cl": 220}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Rosenblat", "p": "Rosenblat", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 11.54, "sp": 46.16, "im": 1774, "rc": 1102, "fr": 1.61, "cpm": 26.02, "cl": 22}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 13.0, "cpr": 8.6254, "sp": 112.13, "im": 5373, "rc": 2777, "fr": 1.93, "cpm": 20.87, "cl": 79}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 67.0, "cpr": 6.1891, "sp": 414.67, "im": 46084, "rc": 17648, "fr": 2.61, "cpm": 9.0, "cl": 544}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 18.015, "sp": 36.03, "im": 1486, "rc": 1006, "fr": 1.48, "cpm": 24.25, "cl": 31}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 40.0, "cpr": 5.5157, "sp": 220.63, "im": 15978, "rc": 7559, "fr": 2.11, "cpm": 13.81, "cl": 255}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 6.206, "sp": 31.03, "im": 1433, "rc": 1005, "fr": 1.43, "cpm": 21.65, "cl": 26}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 14.0, "cpr": 9.61, "sp": 134.54, "im": 14251, "rc": 8488, "fr": 1.68, "cpm": 9.44, "cl": 178}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 21.66, "sp": 43.32, "im": 2283, "rc": 1269, "fr": 1.8, "cpm": 18.98, "cl": 22}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 43.0, "cpr": 6.7274, "sp": 289.28, "im": 24434, "rc": 11235, "fr": 2.17, "cpm": 11.84, "cl": 322}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 6.5071, "sp": 45.55, "im": 2725, "rc": 1830, "fr": 1.49, "cpm": 16.72, "cl": 38}, {"c": "[ND] FB/IG Lead Ads - AON - JMR", "p": "Jardines de Montereal", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 37.0, "cpr": 7.8224, "sp": 289.43, "im": 21065, "rc": 9139, "fr": 2.3, "cpm": 13.74, "cl": 310}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 58.0, "cpr": 4.1126, "sp": 238.53, "im": 35170, "rc": 20185, "fr": 1.74, "cpm": 6.78, "cl": 393}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-22 - 2026-06-28", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 21.0, "cpr": 2.5514, "sp": 53.58, "im": 11296, "rc": 5620, "fr": 2.01, "cpm": 4.74, "cl": 86}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 51.0, "cpr": 4.2431, "sp": 216.4, "im": 33757, "rc": 20695, "fr": 1.63, "cpm": 6.41, "cl": 394}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 16.0, "cpr": 4.3456, "sp": 69.53, "im": 10153, "rc": 7663, "fr": 1.32, "cpm": 6.85, "cl": 103}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-01 - 2026-07-05", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 5.498, "sp": 27.49, "im": 6531, "rc": 4099, "fr": 1.59, "cpm": 4.21, "cl": 45}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-06", "m": "2026-06-29 - 2026-06-30", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.5217, "sp": 15.13, "im": 3299, "rc": 2388, "fr": 1.38, "cpm": 4.59, "cl": 25}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 51.0, "cpr": 6.0512, "sp": 308.61, "im": 45688, "rc": 24605, "fr": 1.86, "cpm": 6.75, "cl": 403}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-06 - 2026-07-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 5.05, "sp": 35.35, "im": 5768, "rc": 3101, "fr": 1.86, "cpm": 6.13, "cl": 37}, {"c": "[ND] FB/IG Lead Ads - AON - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 63.0, "cpr": 4.6627, "sp": 293.75, "im": 30662, "rc": 17568, "fr": 1.75, "cpm": 9.58, "cl": 354}, {"c": "[ND] FB/IG Lead Ads - Coyuntural - Zentro", "p": "Zentro", "ym": "2026-07", "m": "2026-07-13 - 2026-07-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 10.0, "cpr": 3.684, "sp": 36.84, "im": 8235, "rc": 4785, "fr": 1.72, "cpm": 4.47, "cl": 65}];
+    const INITIAL_DATA = [{"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.2786, "sp": 15.95, "im": 947, "rc": 1137, "fr": 1.2, "cpm": 16.84, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.3663, "sp": 18.93, "im": 2828, "rc": 3351, "fr": 1.18, "cpm": 6.69, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-27", "st": "active", "tr": "", "res": 0.0, "cpr": 0.21, "sp": 0.21, "im": 10, "rc": 15, "fr": 1.5, "cpm": 21.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-26", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 1.2467, "sp": 7.48, "im": 473, "rc": 558, "fr": 1.18, "cpm": 15.81, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-26", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.364, "sp": 11.82, "im": 1121, "rc": 1327, "fr": 1.18, "cpm": 10.54, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-25", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 1.6529, "sp": 11.57, "im": 643, "rc": 737, "fr": 1.15, "cpm": 17.99, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-25", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 3.555, "sp": 7.11, "im": 1084, "rc": 1228, "fr": 1.13, "cpm": 6.56, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-24", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.138, "sp": 10.69, "im": 635, "rc": 713, "fr": 1.12, "cpm": 16.83, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-24", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.0629, "sp": 14.44, "im": 1827, "rc": 2116, "fr": 1.16, "cpm": 7.9, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-23", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 1.9811, "sp": 17.83, "im": 979, "rc": 1072, "fr": 1.09, "cpm": 18.21, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-23", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.6767, "sp": 24.09, "im": 2483, "rc": 2869, "fr": 1.16, "cpm": 9.7, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-22", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 1.9644, "sp": 17.68, "im": 874, "rc": 968, "fr": 1.11, "cpm": 20.23, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-22", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 1.8556, "sp": 16.7, "im": 2033, "rc": 2360, "fr": 1.16, "cpm": 8.21, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.0933, "sp": 12.56, "im": 776, "rc": 859, "fr": 1.11, "cpm": 16.19, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-21", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.0129, "sp": 14.09, "im": 1495, "rc": 1692, "fr": 1.13, "cpm": 9.42, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-20", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.1378, "sp": 19.24, "im": 973, "rc": 1072, "fr": 1.1, "cpm": 19.77, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-20", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 2.14, "sp": 23.54, "im": 2448, "rc": 2746, "fr": 1.12, "cpm": 9.62, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.755, "sp": 16.53, "im": 871, "rc": 958, "fr": 1.1, "cpm": 18.98, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-19", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.345, "sp": 18.76, "im": 1705, "rc": 1941, "fr": 1.14, "cpm": 11.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-18", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.8117, "sp": 16.87, "im": 830, "rc": 911, "fr": 1.1, "cpm": 20.33, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-18", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 2.6609, "sp": 29.27, "im": 2441, "rc": 2749, "fr": 1.13, "cpm": 11.99, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-17", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.0938, "sp": 16.75, "im": 850, "rc": 943, "fr": 1.11, "cpm": 19.71, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-17", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 11.0, "cpr": 2.3882, "sp": 26.27, "im": 2407, "rc": 2753, "fr": 1.14, "cpm": 10.91, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-16", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.3622, "sp": 21.26, "im": 891, "rc": 1003, "fr": 1.13, "cpm": 23.86, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-16", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 4.2129, "sp": 29.49, "im": 2500, "rc": 2848, "fr": 1.14, "cpm": 11.8, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-15", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.3456, "sp": 21.11, "im": 869, "rc": 943, "fr": 1.09, "cpm": 24.29, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-15", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.3583, "sp": 26.15, "im": 2441, "rc": 2747, "fr": 1.13, "cpm": 10.71, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-14", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 3.438, "sp": 17.19, "im": 747, "rc": 826, "fr": 1.11, "cpm": 23.01, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-14", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 4.2975, "sp": 17.19, "im": 1445, "rc": 1599, "fr": 1.11, "cpm": 11.9, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-13", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.3883, "sp": 14.33, "im": 713, "rc": 785, "fr": 1.1, "cpm": 20.1, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-13", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 4.53, "sp": 18.12, "im": 1581, "rc": 1720, "fr": 1.09, "cpm": 11.46, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 4.2125, "sp": 16.85, "im": 979, "rc": 1074, "fr": 1.1, "cpm": 17.21, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-12", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.6657, "sp": 18.66, "im": 1689, "rc": 1859, "fr": 1.1, "cpm": 11.05, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-11", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 4.7467, "sp": 14.24, "im": 830, "rc": 900, "fr": 1.08, "cpm": 17.16, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-11", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.8525, "sp": 15.41, "im": 1364, "rc": 1480, "fr": 1.08, "cpm": 11.3, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-10", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 6.45, "sp": 6.45, "im": 457, "rc": 506, "fr": 1.11, "cpm": 14.11, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-10", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 4.795, "sp": 9.59, "im": 996, "rc": 1076, "fr": 1.08, "cpm": 9.63, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-09", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 0.0, "cpr": 4.05, "sp": 4.05, "im": 313, "rc": 343, "fr": 1.1, "cpm": 12.94, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-09", "st": "active", "tr": "Clientes potenciales (formulario)", "res": 0.0, "cpr": 3.49, "sp": 3.49, "im": 421, "rc": 458, "fr": 1.09, "cpm": 8.29, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-08", "st": "active", "tr": "", "res": 0.0, "cpr": 1.48, "sp": 1.48, "im": 149, "rc": 165, "fr": 1.11, "cpm": 9.93, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-08", "st": "active", "tr": "", "res": 0.0, "cpr": 2.13, "sp": 2.13, "im": 243, "rc": 265, "fr": 1.09, "cpm": 8.77, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-07", "st": "active", "tr": "", "res": 0.0, "cpr": 1.65, "sp": 1.65, "im": 165, "rc": 182, "fr": 1.1, "cpm": 10.0, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-07", "st": "active", "tr": "", "res": 0.0, "cpr": 1.24, "sp": 1.24, "im": 182, "rc": 195, "fr": 1.07, "cpm": 6.81, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-06", "st": "active", "tr": "", "res": 0.0, "cpr": 0.87, "sp": 0.87, "im": 135, "rc": 146, "fr": 1.08, "cpm": 6.44, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-06", "st": "active", "tr": "", "res": 0.0, "cpr": 1.01, "sp": 1.01, "im": 139, "rc": 149, "fr": 1.07, "cpm": 7.27, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-05", "st": "active", "tr": "", "res": 0.0, "cpr": 1.88, "sp": 1.88, "im": 244, "rc": 265, "fr": 1.09, "cpm": 7.7, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-05", "st": "active", "tr": "", "res": 0.0, "cpr": 2.47, "sp": 2.47, "im": 286, "rc": 307, "fr": 1.07, "cpm": 8.64, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-04", "st": "active", "tr": "", "res": 0.0, "cpr": 2.27, "sp": 2.27, "im": 292, "rc": 318, "fr": 1.09, "cpm": 7.77, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-04", "st": "active", "tr": "", "res": 0.0, "cpr": 3.01, "sp": 3.01, "im": 317, "rc": 344, "fr": 1.09, "cpm": 9.5, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-03", "st": "active", "tr": "", "res": 0.0, "cpr": 2.91, "sp": 2.91, "im": 270, "rc": 295, "fr": 1.09, "cpm": 10.78, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-03", "st": "active", "tr": "", "res": 0.0, "cpr": 3.55, "sp": 3.55, "im": 345, "rc": 374, "fr": 1.08, "cpm": 10.29, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-02", "st": "active", "tr": "", "res": 0.0, "cpr": 2.5, "sp": 2.5, "im": 270, "rc": 287, "fr": 1.06, "cpm": 9.26, "cl": 0}, {"c": "[ND] Lead Ads - PE - Máximo Inmobiliaria AO", "p": "Máximo", "ym": "2026-12", "m": "2026-12-02", "st": "active", "tr": "", "res": 0.0, "cpr": 3.59, "sp": 3.59, "im": 318, "rc": 340, "fr": 1.07, "cpm": 11.29, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-27", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.13, "sp": 14.91, "im": 1419, "rc": 1599, "fr": 1.13, "cpm": 10.51, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-27", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.248, "sp": 11.24, "im": 1492, "rc": 1682, "fr": 1.13, "cpm": 7.53, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-27", "st": "not_delivering", "tr": "", "res": 0.0, "cpr": 0.14, "sp": 0.14, "im": 14, "rc": 15, "fr": 1.07, "cpm": 10.0, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-26", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 2.7467, "sp": 8.24, "im": 826, "rc": 925, "fr": 1.12, "cpm": 9.98, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-26", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 4.21, "sp": 8.42, "im": 1006, "rc": 1091, "fr": 1.08, "cpm": 8.37, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-25", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 1.564, "sp": 7.82, "im": 650, "rc": 727, "fr": 1.12, "cpm": 12.03, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-25", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 1.98, "sp": 7.92, "im": 850, "rc": 933, "fr": 1.1, "cpm": 9.32, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-24", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 10.75, "sp": 10.75, "im": 979, "rc": 1084, "fr": 1.11, "cpm": 10.98, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-24", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 3.93, "sp": 11.79, "im": 1291, "rc": 1419, "fr": 1.1, "cpm": 9.13, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-23", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 6.085, "sp": 12.17, "im": 1168, "rc": 1277, "fr": 1.09, "cpm": 10.42, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-23", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 3.816, "sp": 19.08, "im": 1656, "rc": 1829, "fr": 1.1, "cpm": 11.52, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-22", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 3.6375, "sp": 14.55, "im": 1235, "rc": 1353, "fr": 1.1, "cpm": 11.78, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-22", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.3457, "sp": 16.42, "im": 1502, "rc": 1651, "fr": 1.1, "cpm": 10.93, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-21", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 2.21, "sp": 11.05, "im": 1173, "rc": 1323, "fr": 1.13, "cpm": 9.42, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-21", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.025, "sp": 16.2, "im": 1493, "rc": 1666, "fr": 1.12, "cpm": 10.85, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-20", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.2186, "sp": 15.53, "im": 1335, "rc": 1463, "fr": 1.1, "cpm": 11.63, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-20", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.1389, "sp": 19.25, "im": 1679, "rc": 1824, "fr": 1.09, "cpm": 11.46, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-19", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.4114, "sp": 16.88, "im": 1456, "rc": 1618, "fr": 1.11, "cpm": 11.59, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-19", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.5214, "sp": 17.65, "im": 1619, "rc": 1791, "fr": 1.11, "cpm": 10.9, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-18", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.86, "sp": 17.16, "im": 1437, "rc": 1574, "fr": 1.1, "cpm": 11.94, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-18", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.5013, "sp": 20.01, "im": 1656, "rc": 1825, "fr": 1.1, "cpm": 12.08, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-17", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.1325, "sp": 17.06, "im": 1432, "rc": 1577, "fr": 1.1, "cpm": 11.91, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-17", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.4113, "sp": 19.29, "im": 1658, "rc": 1805, "fr": 1.09, "cpm": 11.63, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-16", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 9.0, "cpr": 2.24, "sp": 20.16, "im": 1559, "rc": 1705, "fr": 1.09, "cpm": 12.93, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-16", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 3.435, "sp": 20.61, "im": 1811, "rc": 1995, "fr": 1.1, "cpm": 11.38, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-15", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 3.3117, "sp": 19.87, "im": 1581, "rc": 1720, "fr": 1.09, "cpm": 12.57, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-15", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 8.0, "cpr": 2.9113, "sp": 23.29, "im": 1882, "rc": 2059, "fr": 1.09, "cpm": 12.38, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-14", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 3.802, "sp": 19.01, "im": 1545, "rc": 1689, "fr": 1.09, "cpm": 12.3, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-14", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 3.2143, "sp": 22.5, "im": 1742, "rc": 1906, "fr": 1.09, "cpm": 12.92, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-13", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 7.77, "sp": 23.31, "im": 1785, "rc": 1940, "fr": 1.09, "cpm": 13.06, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-13", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.0883, "sp": 24.53, "im": 1829, "rc": 2005, "fr": 1.1, "cpm": 13.41, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-12", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.0183, "sp": 24.11, "im": 1720, "rc": 1861, "fr": 1.08, "cpm": 14.02, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-12", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 6.45, "sp": 25.8, "im": 1951, "rc": 2121, "fr": 1.09, "cpm": 13.22, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-11", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 3.745, "sp": 22.47, "im": 1701, "rc": 1831, "fr": 1.08, "cpm": 13.21, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-11", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 4.782, "sp": 23.91, "im": 1829, "rc": 1986, "fr": 1.09, "cpm": 13.07, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-10", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 3.7767, "sp": 22.66, "im": 1776, "rc": 1919, "fr": 1.08, "cpm": 12.76, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-10", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.1983, "sp": 25.19, "im": 1819, "rc": 1945, "fr": 1.07, "cpm": 13.85, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-09", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.2133, "sp": 25.28, "im": 1756, "rc": 1861, "fr": 1.06, "cpm": 14.4, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-09", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 6.6775, "sp": 26.71, "im": 1943, "rc": 2107, "fr": 1.08, "cpm": 13.75, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-08", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.5317, "sp": 27.19, "im": 1868, "rc": 2001, "fr": 1.07, "cpm": 14.56, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-08", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 8.21, "sp": 24.63, "im": 1835, "rc": 1986, "fr": 1.08, "cpm": 13.42, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-07", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 7.5167, "sp": 22.55, "im": 1762, "rc": 1875, "fr": 1.06, "cpm": 12.8, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-07", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 11.44, "sp": 22.88, "im": 1618, "rc": 1711, "fr": 1.06, "cpm": 14.14, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-06", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 3.0, "cpr": 7.2133, "sp": 21.64, "im": 1775, "rc": 1906, "fr": 1.07, "cpm": 12.19, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-06", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 6.4575, "sp": 25.83, "im": 1933, "rc": 2079, "fr": 1.08, "cpm": 13.36, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-05", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 4.582, "sp": 22.91, "im": 1791, "rc": 1930, "fr": 1.08, "cpm": 12.79, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-05", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 10.67, "sp": 21.34, "im": 1599, "rc": 1711, "fr": 1.07, "cpm": 13.35, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-04", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 6.1475, "sp": 24.59, "im": 1829, "rc": 1966, "fr": 1.07, "cpm": 13.44, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-04", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 4.7817, "sp": 28.69, "im": 1963, "rc": 2108, "fr": 1.07, "cpm": 14.62, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-03", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 12.165, "sp": 24.33, "im": 1898, "rc": 2033, "fr": 1.07, "cpm": 12.82, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-03", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 1.0, "cpr": 21.66, "sp": 21.66, "im": 1689, "rc": 1806, "fr": 1.07, "cpm": 12.82, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-02", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 5.0, "cpr": 4.868, "sp": 24.34, "im": 1844, "rc": 1967, "fr": 1.07, "cpm": 13.2, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-02", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 5.565, "sp": 22.26, "im": 1859, "rc": 2003, "fr": 1.08, "cpm": 11.97, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-01", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 2.0, "cpr": 11.795, "sp": 23.59, "im": 1829, "rc": 1945, "fr": 1.06, "cpm": 12.9, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-12", "m": "2026-12-01", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 4.0, "cpr": 6.45, "sp": 25.8, "im": 1730, "rc": 1844, "fr": 1.07, "cpm": 14.91, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-11", "m": "2026-11-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 7.0, "cpr": 2.4114, "sp": 16.88, "im": 1221, "rc": 1299, "fr": 1.06, "cpm": 13.82, "cl": 0}, {"c": "[NDPE] ANDEN AON - LEADS ADS Old", "p": "Anden", "ym": "2026-11", "m": "2026-11-30", "st": "not_delivering", "tr": "Clientes potenciales (formulario)", "res": 6.0, "cpr": 2.805, "sp": 16.83, "im": 1283, "rc": 1372, "fr": 1.07, "cpm": 13.12, "cl": 0}];
 
     const PALETTE = ["#2c4ec4", "#1f9d55", "#d98a1c", "#64748b", "#0d9488", "#d9383a", "#7c3aed"];
-    const LEAD_TYPES = new Set([
-      "Clientes potenciales",
-      "Clientes potenciales (formulario)",
-      "Clientes potenciales en Meta"
-    ]);
+    const LEAD_TYPES = new Set(["Clientes potenciales", "Clientes potenciales (formulario)", "Clientes potenciales en Meta"]);
     const PAGE_SIZE = 25;
 
-    let rawData = INITIAL_DATA.slice();
-    let filtered = [];
-    let sortKey = "sp";
-    let sortDir = "desc";
-    let page = 1;
-    let charts = {};
-
+    let rawData = INITIAL_DATA.slice(), filtered = [], sortKey = "sp", sortDir = "desc", page = 1, charts = {};
     const $ = id => document.getElementById(id);
     const fmtUSD = n => "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtInt = n => Math.round(Number(n) || 0).toLocaleString("en-US");
     const fmtDec = (n, d = 2) => (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-
-    function isLeadRow(r) {
-      return LEAD_TYPES.has(r.tr);
-    }
-
-    function shortType(t) {
-      if (!t) return "Sin tipo";
-      if (t.startsWith("actions:grouped_pixel")) return "Conversión personalizada";
-      return t;
-    }
-
-    const selectedFilters = {
-      p: new Set(),
-      ym: new Set(),
-      tr: new Set(),
-      st: new Set()
+    const isLeadRow = r => LEAD_TYPES.has(r.tr);
+    const shortType = t => !t ? "Sin tipo" : (t.startsWith("actions:grouped_pixel") ? "Conversión personalizada" : t);
+    const inferProject = camp => {
+      const s = String(camp || "").toLowerCase();
+      if (s.includes("máximo") || s.includes("maximo")) return "Máximo";
+      if (s.includes("anden")) return "Anden";
+      return "Sin proyecto";
     };
 
-    function buildMultiSelect(rootId, key, items) {
-      const root = $(rootId);
-      const btn = root.querySelector(".ms-btn");
-      const textEl = root.querySelector(".ms-text");
-      const menu = root.querySelector(".ms-menu");
+    const selectedFilters = { p: new Set(), ym: new Set(), tr: new Set(), st: new Set() };
 
+    function buildMultiSelect(rootId, key, items) {
+      const root = $(rootId), btn = root.querySelector(".ms-btn"), textEl = root.querySelector(".ms-text"), menu = root.querySelector(".ms-menu");
       const validSet = new Set(items);
       selectedFilters[key] = new Set([...selectedFilters[key]].filter(v => validSet.has(v)));
-
       const syncLabel = () => {
         const vals = [...selectedFilters[key]];
-        if (!vals.length) textEl.textContent = "Todos";
-        else if (vals.length === 1) textEl.textContent = key === "tr" ? shortType(vals[0]) : vals[0];
-        else textEl.textContent = `${vals.length} seleccionados`;
+        textEl.textContent = !vals.length ? "Todos" : (vals.length === 1 ? (key === "tr" ? shortType(vals[0]) : vals[0]) : `${vals.length} seleccionados`);
       };
-
       const renderMenu = () => {
-        menu.innerHTML = `
-          <div class="ms-actions">
-            <button type="button" data-act="all">Seleccionar todo</button>
-            <button type="button" data-act="clear">Limpiar</button>
-          </div>
-          ${items.map(v => {
+        menu.innerHTML = `<div class="ms-actions"><button type="button" data-act="all">Seleccionar todo</button><button type="button" data-act="clear">Limpiar</button></div>` +
+          items.map(v => {
             const label = key === "tr" ? shortType(v) : v;
             const checked = selectedFilters[key].has(v) ? "checked" : "";
-            return `<label class="ms-opt" title="${esc(label)}">
-              <input type="checkbox" value="${esc(v)}" ${checked}>
-              <span class="ms-text">${esc(label)}</span>
-            </label>`;
-          }).join("")}
-        `;
-
-        menu.querySelector('[data-act="all"]').onclick = () => {
-          selectedFilters[key] = new Set(items);
-          renderMenu();
-          syncLabel();
-          applyFilters();
-        };
-        menu.querySelector('[data-act="clear"]').onclick = () => {
-          selectedFilters[key].clear();
-          renderMenu();
-          syncLabel();
-          applyFilters();
-        };
+            return `<label class="ms-opt" title="${esc(label)}"><input type="checkbox" value="${esc(v)}" ${checked}><span class="ms-text">${esc(label)}</span></label>`;
+          }).join("");
+        menu.querySelector('[data-act="all"]').onclick = () => { selectedFilters[key] = new Set(items); renderMenu(); syncLabel(); applyFilters(); };
+        menu.querySelector('[data-act="clear"]').onclick = () => { selectedFilters[key].clear(); renderMenu(); syncLabel(); applyFilters(); };
         menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-          cb.onchange = () => {
-            if (cb.checked) selectedFilters[key].add(cb.value);
-            else selectedFilters[key].delete(cb.value);
-            syncLabel();
-            applyFilters();
-          };
+          cb.onchange = () => { cb.checked ? selectedFilters[key].add(cb.value) : selectedFilters[key].delete(cb.value); syncLabel(); applyFilters(); };
         });
       };
-
       btn.onclick = e => {
         e.stopPropagation();
         const isOpen = root.classList.contains("open");
         document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
         if (!isOpen) root.classList.add("open");
       };
-
-      renderMenu();
-      syncLabel();
+      renderMenu(); syncLabel();
     }
 
     function populateFilters() {
-      const projs = [...new Set(rawData.map(r => r.p))].filter(Boolean).sort();
-      const months = [...new Set(rawData.map(r => r.ym))].filter(Boolean).sort();
-      const types = [...new Set(rawData.map(r => r.tr))].filter(Boolean).sort();
-      const statuses = [...new Set(rawData.map(r => r.st))].filter(Boolean).sort();
-
-      buildMultiSelect("fProj", "p", projs);
-      buildMultiSelect("fMonth", "ym", months);
-      buildMultiSelect("fType", "tr", types);
-      buildMultiSelect("fStatus", "st", statuses);
+      buildMultiSelect("fProj", "p", [...new Set(rawData.map(r => r.p))].filter(Boolean).sort());
+      buildMultiSelect("fMonth", "ym", [...new Set(rawData.map(r => r.ym))].filter(Boolean).sort());
+      buildMultiSelect("fType", "tr", [...new Set(rawData.map(r => r.tr))].filter(Boolean).sort());
+      buildMultiSelect("fStatus", "st", [...new Set(rawData.map(r => r.st))].filter(Boolean).sort());
     }
 
     function applyFilters() {
-      const fp = selectedFilters.p;
-      const fm = selectedFilters.ym;
-      const ft = selectedFilters.tr;
-      const fs = selectedFilters.st;
       const q = $("fSearch").value.trim().toLowerCase();
-
       filtered = rawData.filter(r => {
-        if (fp.size && !fp.has(r.p)) return false;
-        if (fm.size && !fm.has(r.ym)) return false;
-        if (ft.size && !ft.has(r.tr)) return false;
-        if (fs.size && !fs.has(r.st)) return false;
+        if (selectedFilters.p.size && !selectedFilters.p.has(r.p)) return false;
+        if (selectedFilters.ym.size && !selectedFilters.ym.has(r.ym)) return false;
+        if (selectedFilters.tr.size && !selectedFilters.tr.has(r.tr)) return false;
+        if (selectedFilters.st.size && !selectedFilters.st.has(r.st)) return false;
         if (q && !r.c.toLowerCase().includes(q) && !r.p.toLowerCase().includes(q)) return false;
         return true;
       });
-
       page = 1;
       sortAndRender();
     }
@@ -533,38 +263,24 @@
     function sortAndRender() {
       const dir = sortDir === "asc" ? 1 : -1;
       filtered.sort((a, b) => {
-        const va = a[sortKey] ?? "";
-        const vb = b[sortKey] ?? "";
+        const va = a[sortKey] ?? "", vb = b[sortKey] ?? "";
         if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
         return String(va).localeCompare(String(vb), "es") * dir;
       });
-
-      renderKPIs();
-      renderCharts();
-      renderTable();
-
+      renderKPIs(); renderCharts(); renderTable();
       const months = [...new Set(filtered.map(r => r.ym))].filter(Boolean).sort();
-      const range = months.length ? `${months[0]} a ${months[months.length - 1]}` : "sin registros";
-      $("status").textContent = `${filtered.length} registros con actividad · Periodo: ${range}`;
+      $("status").textContent = `${filtered.length} registros con actividad · Periodo: ${months.length ? `${months[0]} a ${months[months.length - 1]}` : "sin registros"}`;
     }
 
     function renderKPIs() {
       let spend = 0, impr = 0, reach = 0, clicks = 0, leadSpend = 0, leads = 0;
       filtered.forEach(r => {
-        spend += r.sp;
-        impr += r.im;
-        reach += r.rc;
-        clicks += r.cl;
-        if (isLeadRow(r)) {
-          leadSpend += r.sp;
-          leads += r.res;
-        }
+        spend += r.sp; impr += r.im; reach += r.rc; clicks += r.cl;
+        if (isLeadRow(r)) { leadSpend += r.sp; leads += r.res; }
       });
-
       const cpl = leads > 0 ? leadSpend / leads : 0;
       const ctr = impr > 0 ? (clicks / impr) * 100 : 0;
       const cpm = impr > 0 ? (spend / impr) * 1000 : 0;
-
       const cards = [
         { l: "Inversión total (USD)", v: fmtUSD(spend), s: `${filtered.length} campañas/periodos`, cls: "ac" },
         { l: "Leads totales", v: fmtInt(leads), s: "Formularios + Meta + Clientes pot.", cls: "ok" },
@@ -573,34 +289,18 @@
         { l: "Alcance acumulado", v: fmtInt(reach), s: "Suma de periodos filtrados", cls: "" },
         { l: "Clics en enlace", v: fmtInt(clicks), s: `CTR: ${fmtDec(ctr, 2)}%`, cls: "" }
       ];
-
-      $("kpis").innerHTML = cards.map(c => `
-        <div class="kpi">
-          <div class="kpi-lbl">${c.l}</div>
-          <div class="kpi-val ${c.cls}">${c.v}</div>
-          <div class="kpi-sub">${c.s}</div>
-        </div>
-      `).join("");
+      $("kpis").innerHTML = cards.map(c => `<div class="kpi"><div class="kpi-lbl">${c.l}</div><div class="kpi-val ${c.cls}">${c.v}</div><div class="kpi-sub">${c.s}</div></div>`).join("");
     }
 
-    function destroyChart(key) {
-      if (charts[key]) { charts[key].destroy(); delete charts[key]; }
-    }
-
-    if (window.ChartDataLabels) {
-      Chart.register(ChartDataLabels);
-    }
+    function destroyChart(k) { if (charts[k]) { charts[k].destroy(); delete charts[k]; } }
+    if (window.ChartDataLabels) Chart.register(ChartDataLabels);
 
     function renderCharts() {
       const textCol = getComputedStyle(document.documentElement).getPropertyValue("--mu").trim() || "#667085";
       const txCol = getComputedStyle(document.documentElement).getPropertyValue("--tx").trim() || "#182230";
       const gridCol = getComputedStyle(document.documentElement).getPropertyValue("--ln").trim() || "#e4e7ec";
-      const fmtShortUSD = v => {
-        if (v >= 1000) return "$" + (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + "k";
-        return "$" + Math.round(v);
-      };
+      const fmtShortUSD = v => v >= 1000 ? "$" + (v / 1000).toFixed(v % 1000 === 0 ? 0 : 1) + "k" : "$" + Math.round(v);
 
-      // 1. Trend by month (YYYY-MM)
       const byMonth = {};
       filtered.forEach(r => {
         if (!r.ym) return;
@@ -609,371 +309,40 @@
         if (isLeadRow(r)) byMonth[r.ym].leads += r.res;
       });
       const mLabels = Object.keys(byMonth).sort();
-      const mSpend = mLabels.map(k => +byMonth[k].sp.toFixed(2));
-      const mLeads = mLabels.map(k => Math.round(byMonth[k].leads));
-
       destroyChart("trend");
       charts.trend = new Chart($("chTrend"), {
         data: {
           labels: mLabels,
           datasets: [
-            {
-              type: "bar",
-              label: "Inversión (USD)",
-              data: mSpend,
-              backgroundColor: "rgba(44, 78, 196, 0.78)",
-              borderRadius: 4,
-              yAxisID: "y",
-              datalabels: {
-                anchor: "end",
-                align: "top",
-                offset: 2,
-                color: textCol,
-                font: { size: 9, weight: "600" },
-                formatter: v => v > 0 ? fmtShortUSD(v) : ""
-              }
-            },
-            {
-              type: "line",
-              label: "Leads",
-              data: mLeads,
-              borderColor: "#1f9d55",
-              backgroundColor: "#1f9d55",
-              tension: 0.3,
-              pointRadius: 3,
-              yAxisID: "y1",
-              datalabels: {
-                anchor: "end",
-                align: "top",
-                offset: 4,
-                color: "#1f9d55",
-                backgroundColor: "rgba(255,255,255,0.85)",
-                borderRadius: 3,
-                padding: { top: 1, bottom: 1, left: 2, right: 2 },
-                font: { size: 9, weight: "700" },
-                formatter: v => v > 0 ? fmtInt(v) : ""
-              }
-            }
+            { type: "bar", label: "Inversión (USD)", data: mLabels.map(k => +byMonth[k].sp.toFixed(2)), backgroundColor: "rgba(44, 78, 196, 0.78)", borderRadius: 4, yAxisID: "y", datalabels: { anchor: "end", align: "top", offset: 2, color: textCol, font: { size: 9, weight: "600" }, formatter: v => v > 0 ? fmtShortUSD(v) : "" } },
+            { type: "line", label: "Leads", data: mLabels.map(k => Math.round(byMonth[k].leads)), borderColor: "#1f9d55", backgroundColor: "#1f9d55", tension: 0.3, pointRadius: 3, yAxisID: "y1", datalabels: { anchor: "end", align: "top", offset: 4, color: "#1f9d55", backgroundColor: "rgba(255,255,255,0.85)", borderRadius: 3, padding: 2, font: { size: 9, weight: "700" }, formatter: v => v > 0 ? fmtInt(v) : "" } }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { top: 18 } },
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: textCol, boxWidth: 12 } } },
-          scales: {
-            x: { ticks: { color: textCol }, grid: { display: false } },
-            y: { position: "left", ticks: { color: textCol, callback: v => "$" + v }, grid: { color: gridCol } },
-            y1: { position: "right", ticks: { color: textCol }, grid: { drawOnChartArea: false } }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 18 } }, interaction: { mode: "index", intersect: false }, plugins: { legend: { labels: { color: textCol, boxWidth: 12 } } }, scales: { x: { ticks: { color: textCol }, grid: { display: false } }, y: { position: "left", ticks: { color: textCol, callback: v => "$" + v }, grid: { color: gridCol } }, y1: { position: "right", ticks: { color: textCol }, grid: { drawOnChartArea: false } } } }
       });
 
-      // 2. Spend by project
       const byProj = {};
       filtered.forEach(r => {
         if (!byProj[r.p]) byProj[r.p] = { sp: 0, leadSp: 0, leads: 0 };
         byProj[r.p].sp += r.sp;
-        if (isLeadRow(r)) {
-          byProj[r.p].leadSp += r.sp;
-          byProj[r.p].leads += r.res;
-        }
+        if (isLeadRow(r)) { byProj[r.p].leadSp += r.sp; byProj[r.p].leads += r.res; }
       });
       const pEntries = Object.entries(byProj).sort((a, b) => b[1].sp - a[1].sp);
 
       destroyChart("proj");
       charts.proj = new Chart($("chProj"), {
         type: "doughnut",
-        data: {
-          labels: pEntries.map(e => e[0]),
-          datasets: [{
-            data: pEntries.map(e => +e[1].sp.toFixed(2)),
-            backgroundColor: PALETTE,
-            borderWidth: 1
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "60%",
-          plugins: {
-            legend: { position: "bottom", labels: { color: textCol, boxWidth: 11 } },
-            tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmtUSD(ctx.parsed)}` } },
-            datalabels: {
-              color: "#ffffff",
-              font: { size: 11, weight: "700" },
-              textAlign: "center",
-              formatter: (value, ctx) => {
-                const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
-                if (!value || !total) return "";
-                const pct = ((value / total) * 100).toFixed(1) + "%";
-                return `${fmtUSD(value)}\n(${pct})`;
-              }
-            }
-          }
-        }
+        data: { labels: pEntries.map(e => e[0]), datasets: [{ data: pEntries.map(e => +e[1].sp.toFixed(2)), backgroundColor: PALETTE, borderWidth: 1 }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "bottom", labels: { color: textCol, boxWidth: 11 } }, tooltip: { callbacks: { label: ctx => `${ctx.label}: ${fmtUSD(ctx.parsed)}` } }, datalabels: { color: "#fff", font: { size: 11, weight: "700" }, textAlign: "center", formatter: (value, ctx) => { const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0); return (!value || !total) ? "" : `${fmtUSD(value)}\n(${((value / total) * 100).toFixed(1)}%)`; } } } }
       });
 
-      // 3. Leads & CPL by project
       destroyChart("cpl");
       charts.cpl = new Chart($("chCpl"), {
         data: {
           labels: pEntries.map(e => e[0]),
           datasets: [
-            {
-              type: "bar",
-              label: "Leads",
-              data: pEntries.map(e => Math.round(e[1].leads)),
-              backgroundColor: "rgba(31, 157, 85, 0.8)",
-              borderRadius: 4,
-              yAxisID: "y",
-              datalabels: {
-                anchor: "end",
-                align: "top",
-                offset: 2,
-                color: "#1f9d55",
-                font: { size: 11, weight: "700" },
-                formatter: v => v > 0 ? fmtInt(v) : ""
-              }
-            },
-            {
-              type: "line",
-              label: "CPL (USD)",
-              data: pEntries.map(e => e[1].leads > 0 ? +(e[1].leadSp / e[1].leads).toFixed(2) : 0),
-              borderColor: "#d98a1c",
-              backgroundColor: "#d98a1c",
-              tension: 0.25,
-              pointRadius: 4,
-              yAxisID: "y1",
-              datalabels: {
-                anchor: "center",
-                align: "top",
-                offset: 8,
-                color: "#ffffff",
-                backgroundColor: "#d98a1c",
-                borderRadius: 4,
-                padding: { top: 2, bottom: 2, left: 5, right: 5 },
-                font: { size: 10, weight: "700" },
-                formatter: v => v > 0 ? fmtUSD(v) : ""
-              }
-            }
+            { type: "bar", label: "Leads", data: pEntries.map(e => Math.round(e[1].leads)), backgroundColor: "rgba(31, 157, 85, 0.8)", borderRadius: 4, yAxisID: "y", datalabels: { anchor: "end", align: "top", offset: 2, color: "#1f9d55", font: { size: 11, weight: "700" }, formatter: v => v > 0 ? fmtInt(v) : "" } },
+            { type: "line", label: "CPL (USD)", data: pEntries.map(e => e[1].leads > 0 ? +(e[1].leadSp / e[1].leads).toFixed(2) : 0), borderColor: "#d98a1c", backgroundColor: "#d98a1c", tension: 0.25, pointRadius: 4, yAxisID: "y1", datalabels: { anchor: "center", align: "top", offset: 8, color: "#fff", backgroundColor: "#d98a1c", borderRadius: 4, padding: { top: 2, bottom: 2, left: 5, right: 5 }, font: { size: 10, weight: "700" }, formatter: v => v > 0 ? fmtUSD(v) : "" } }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { top: 22 } },
-          interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: textCol, boxWidth: 12 } } },
-          scales: {
-            x: { ticks: { color: textCol }, grid: { display: false } },
-            y: { position: "left", grace: "15%", ticks: { color: textCol }, grid: { color: gridCol } },
-            y1: { position: "right", ticks: { color: textCol, callback: v => "$" + v }, grid: { drawOnChartArea: false } }
-          }
-        }
-      });
-
-      // 4. Spend by result type
-      const byType = {};
-      filtered.forEach(r => {
-        const k = shortType(r.tr);
-        byType[k] = (byType[k] || 0) + r.sp;
-      });
-      const tEntries = Object.entries(byType).sort((a, b) => b[1] - a[1]);
-
-      destroyChart("type");
-      charts.type = new Chart($("chType"), {
-        type: "bar",
-        data: {
-          labels: tEntries.map(e => e[0]),
-          datasets: [{
-            label: "Inversión (USD)",
-            data: tEntries.map(e => +e[1].toFixed(2)),
-            backgroundColor: PALETTE,
-            borderRadius: 4
-          }]
-        },
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { right: 65 } },
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: ctx => fmtUSD(ctx.parsed.x) } },
-            datalabels: {
-              anchor: "end",
-              align: "right",
-              offset: 4,
-              color: txCol,
-              font: { size: 11, weight: "600" },
-              formatter: v => v > 0 ? fmtUSD(v) : ""
-            }
-          },
-          scales: {
-            x: { grace: "15%", ticks: { color: textCol, callback: v => "$" + v }, grid: { color: gridCol } },
-            y: { ticks: { color: textCol }, grid: { display: false } }
-          }
-        }
-      });
-    }
-
-    function renderTable() {
-      const total = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-      if (page > totalPages) page = totalPages;
-      const start = (page - 1) * PAGE_SIZE;
-      const slice = filtered.slice(start, start + PAGE_SIZE);
-
-      $("tblCount").textContent = `${total} fila${total === 1 ? "" : "s"}`;
-      $("pageInfo").textContent = total ? `Mostrando ${start + 1}–${Math.min(start + PAGE_SIZE, total)} de ${total}` : "Sin resultados";
-      $("prevPage").disabled = page <= 1;
-      $("nextPage").disabled = page >= totalPages;
-
-      $("tbody").innerHTML = slice.map(r => {
-        const stCls = r.st === "active" ? "active" : (r.st === "completed" ? "completed" : "");
-        return `<tr>
-          <td>${esc(r.ym)}</td>
-          <td><b>${esc(r.p)}</b></td>
-          <td>${esc(r.c)}</td>
-          <td>${esc(shortType(r.tr))}</td>
-          <td><span class="pill ${stCls}">${esc(r.st || "—")}</span></td>
-          <td class="num">${fmtUSD(r.sp)}</td>
-          <td class="num">${r.res > 0 ? fmtDec(r.res, r.res % 1 === 0 ? 0 : 2) : "—"}</td>
-          <td class="num">${r.cpr > 0 ? fmtUSD(r.cpr) : "—"}</td>
-          <td class="num">${fmtInt(r.im)}</td>
-          <td class="num">${fmtInt(r.cl)}</td>
-          <td class="num">${r.cpm > 0 ? fmtUSD(r.cpm) : "—"}</td>
-        </tr>`;
-      }).join("");
-    }
-
-    function exportXls() {
-      const rows = filtered.map(r => `<tr>
-        <td>${esc(r.ym)}</td>
-        <td>${esc(r.m)}</td>
-        <td>${esc(r.p)}</td>
-        <td>${esc(r.c)}</td>
-        <td>${esc(r.tr)}</td>
-        <td>${esc(r.st)}</td>
-        <td>${r.sp}</td>
-        <td>${r.res}</td>
-        <td>${r.cpr}</td>
-        <td>${r.im}</td>
-        <td>${r.rc}</td>
-        <td>${r.cl}</td>
-        <td>${r.cpm}</td>
-      </tr>`).join("");
-
-      const html = `<!doctype html><html><head><meta charset="utf-8"></head><body>
-        <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;">
-          <thead>
-            <tr style="background:#2c4ec4;color:#fff;">
-              <th>Mes (YYYY-MM)</th><th>Periodo</th><th>Proyecto</th><th>Campaña</th>
-              <th>Tipo de resultado</th><th>Estado</th><th>Inversión (USD)</th>
-              <th>Resultados</th><th>Costo por resultado</th><th>Impresiones</th>
-              <th>Alcance</th><th>Clics</th><th>CPM</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table></body></html>`;
-
-      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `analisis-campanas-${new Date().toISOString().slice(0, 10)}.xls`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function handleUpload(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array", cellDates: true });
-        const sheet = wb.Sheets[wb.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet, { defval: "" });
-        const parsed = [];
-
-        json.forEach(row => {
-          const sp = parseFloat(row["Importe gastado (USD)"]) || 0;
-          const im = parseInt(row["Impresiones"], 10) || 0;
-          const rc = parseInt(row["Alcance"], 10) || 0;
-          const res = parseFloat(row["Resultados"]) || 0;
-          const cl = parseInt(row["Clics en el enlace"], 10) || 0;
-          if (sp === 0 && im === 0 && res === 0 && cl === 0) return;
-
-          const startRaw = row["Inicio del informe"];
-          let ym = "";
-          if (startRaw instanceof Date && !isNaN(startRaw)) {
-            ym = startRaw.toISOString().slice(0, 7);
-          } else if (typeof startRaw === "string" && startRaw.length >= 7) {
-            ym = startRaw.slice(0, 7);
-          } else if (typeof row["Mes"] === "string" && row["Mes"].length >= 7) {
-            ym = row["Mes"].slice(0, 7);
-          }
-
-          parsed.push({
-            c: String(row["Nombre de la campaña"] || "").trim(),
-            p: String(row["Proyecto"] || "Sin proyecto").trim(),
-            ym,
-            m: String(row["Mes"] || "").trim(),
-            st: String(row["Estado de la entrega"] || "").trim(),
-            tr: String(row["Tipo de resultado"] || "").trim(),
-            res: +res.toFixed(2),
-            cpr: +(parseFloat(row["Costo por resultado"]) || 0).toFixed(4),
-            sp: +sp.toFixed(2),
-            im,
-            rc,
-            fr: +(parseFloat(row["Frecuencia"]) || 0).toFixed(2),
-            cpm: +(parseFloat(row["CPM (costo por mil impresiones)"]) || 0).toFixed(2),
-            cl
-          });
-        });
-
-        rawData = parsed;
-        populateFilters();
-        applyFilters();
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    document.addEventListener("click", e => {
-      if (!e.target.closest(".ms")) {
-        document.querySelectorAll(".ms.open").forEach(el => el.classList.remove("open"));
-      }
-    });
-    $("fSearch").addEventListener("input", applyFilters);
-    $("resetBtn").addEventListener("click", () => {
-      selectedFilters.p.clear();
-      selectedFilters.ym.clear();
-      selectedFilters.tr.clear();
-      selectedFilters.st.clear();
-      $("fSearch").value = "";
-      populateFilters();
-      applyFilters();
-    });
-    $("prevPage").addEventListener("click", () => { page--; renderTable(); });
-    $("nextPage").addEventListener("click", () => { page++; renderTable(); });
-    $("exportBtn").addEventListener("click", exportXls);
-    $("uploadBtn").addEventListener("click", () => $("fileUpload").click());
-    $("fileUpload").addEventListener("change", e => handleUpload(e.target.files[0]));
-
-    document.querySelectorAll("#tbl th[data-k]").forEach(th => {
-      th.addEventListener("click", () => {
-        const k = th.dataset.k;
-        if (sortKey === k) sortDir = sortDir === "asc" ? "desc" : "asc";
-        else { sortKey = k; sortDir = (k === "sp" || k === "res" || k === "im" || k === "cl") ? "desc" : "asc"; }
-        sortAndRender();
-      });
-    });
-
-    populateFilters();
-    applyFilters();
-  </script>
-</body>
-</html>
+        options: { responsive: true, maintainAspectRatio: false, layout: { padding
